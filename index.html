@@ -2332,16 +2332,45 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
           showErr('حجم سفارش از سقف ۴۰۹۶ بایت تلگرام بیشتر است.');
           return;
         }
-        if (!tg || typeof tg.sendData !== 'function') {
-          showErr('برای ثبت سفارش، این صفحه باید از دکمه پایین چتِ بات تلگرام یادورا باز شود.');
-          return;
-        }
+        const sendViaApi = async () => {
+          const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+          const res = await fetch('./api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...payload, tg_user: initUser })
+          });
+          if (!res.ok) throw new Error('api_fail');
+          const j = await res.json();
+          showToast(j.message || 'سفارش شما با موفقیت ثبت شد!');
+          state.cart = []; state.customs = [];
+          renderCart(); renderCustoms(); updateFooter();
+          el.ctaBtn.disabled = false;
+          if (tg && typeof tg.close === 'function') setTimeout(() => tg.close(), 1200);
+        };
         el.ctaBtn.disabled = true;
         haptic('success');
-        try { tg.sendData(raw); }
-        catch (_) {
-          el.ctaBtn.disabled = false;
-          showErr('امکان ارسال داده در این حالت وجود ندارد؛ مینی‌اپ را از دکمه کیبورد بات باز کنید.');
+        const hasInlineContext = !!(tg && tg.initData && tg.initData.length > 0);
+        if (hasInlineContext) {
+          sendViaApi().catch(() => {
+            try { tg.sendData(raw); }
+            catch (_) {
+              el.ctaBtn.disabled = false;
+              showErr('خطا در ارسال سفارش؛ لطفاً مجدد تلاش کنید.');
+            }
+          });
+        } else if (tg && typeof tg.sendData === 'function') {
+          try { tg.sendData(raw); }
+          catch (_) {
+            sendViaApi().catch(() => {
+              el.ctaBtn.disabled = false;
+              showErr('امکان ارسال داده در این حالت وجود ندارد؛ مینی‌اپ را از بات باز کنید.');
+            });
+          }
+        } else {
+          sendViaApi().catch(() => {
+            el.ctaBtn.disabled = false;
+            showErr('برای ثبت سفارش، این صفحه باید از بات تلگرام یادورا یا سرور فعال باز شود.');
+          });
         }
       };
 
@@ -2409,12 +2438,26 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         if (name.length < 2) { el.wsErr.textContent = 'لطفاً نام و نام خانوادگی خود را وارد کنید.'; haptic('error'); return; }
         if (phone.replace(/\D/g, '').length < 8) { el.wsErr.textContent = 'لطفاً شماره تماس معتبر وارد کنید.'; haptic('error'); return; }
         if (message.length < 3) { el.wsErr.textContent = 'لطفاً پیام خود را جهت مشاوره رایگان بنویسید.'; haptic('error'); return; }
-        if (!tg || typeof tg.sendData !== 'function') {
-          el.wsErr.textContent = 'برای ارسال درخواست، این صفحه را از دکمه پایین چت بات باز کنید.';
-          return;
-        }
+        const wsPayload = { action: 'wholesale_inquiry', name: name.slice(0, 80), phone: phone.slice(0, 20), message: message.slice(0, 400) };
+        const sendWsApi = async () => {
+          const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+          const res = await fetch('./api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...wsPayload, tg_user: initUser })
+          });
+          if (!res.ok) throw new Error('ws_fail');
+          showToast('درخواست مشاوره عمده ثبت شد!');
+          closeWholesaleModal();
+        };
         haptic('success');
-        tg.sendData(JSON.stringify({ action: 'wholesale_inquiry', name: name.slice(0, 80), phone: phone.slice(0, 20), message: message.slice(0, 400) }));
+        if (tg && tg.initData && tg.initData.length > 0) {
+          sendWsApi().catch(() => { try { tg.sendData(JSON.stringify(wsPayload)); } catch (_) { el.wsErr.textContent = 'خطا در ارسال درخواست.'; } });
+        } else if (tg && typeof tg.sendData === 'function') {
+          try { tg.sendData(JSON.stringify(wsPayload)); } catch (_) { sendWsApi().catch(() => { el.wsErr.textContent = 'خطا در ارسال درخواست.'; }); }
+        } else {
+          sendWsApi().catch(() => { el.wsErr.textContent = 'برای ارسال درخواست، صفحه را از بات تلگرام باز کنید.'; });
+        }
       });
 
       el.firstOrderCheck.addEventListener('change', () => { haptic('light'); updateFooter(); });
