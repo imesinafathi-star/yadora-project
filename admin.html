@@ -1064,6 +1064,35 @@
           <label class="chk"><input type="checkbox" id="uiShipTipax" /> تیپاکس / باربری</label>
         </div>
 
+        <div class="grid-2" style="margin:10px 0;">
+          <div>
+            <label>روش ارسال پیش‌فرض مشتری</label>
+            <select id="uiDefaultShip">
+              <option value="post">ارسال با پست (پیشنهادی)</option>
+              <option value="pickup">تحویل حضوری (کارگاه)</option>
+              <option value="courier">پیک درون‌شهری</option>
+              <option value="tipax">تیپاکس / باربری</option>
+            </select>
+          </div>
+          <div>
+            <label>لینک لوکیشن کارگاه (گوگل مپ / نشان برای تحویل حضوری)</label>
+            <input type="url" id="uiShopLocation" class="num" placeholder="https://maps.google.com/?q=..." />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label>متن نوار پروموشن بالای صفحه مشتری</label>
+            <input type="text" id="uiPromoText" placeholder="۱۰٪ تخفیف اولین خرید با کد YADORA10 • ارسال رایگان بالای ۴ میلیون" />
+          </div>
+          <div>
+            <label>متن دکمه همکاری عمده</label>
+            <input type="text" id="uiWholesaleBtnText" placeholder="درخواست همکاری عمده و مشاوره رایگان" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="chk"><input type="checkbox" id="uiShowChassis" /> نمایش تب و کارت‌های «تخته شاسی» در پنل مشتری</label>
+        </div>
+
         <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomerUiSettings()">ذخیره همه تنظیمات پنل مشتری</button>
       </div>
 
@@ -3003,6 +3032,11 @@
       $id('uiShipCourier').checked = ships.includes('courier');
       $id('uiShipPost').checked = ships.includes('post');
       $id('uiShipTipax').checked = ships.includes('tipax');
+      if ($id('uiDefaultShip')) $id('uiDefaultShip').value = ui.defaultShip || 'post';
+      if ($id('uiShopLocation')) $id('uiShopLocation').value = ui.shopLocation || '';
+      if ($id('uiPromoText')) $id('uiPromoText').value = ui.promoRulesText || '';
+      if ($id('uiWholesaleBtnText')) $id('uiWholesaleBtnText').value = ui.wholesaleBtnText || 'درخواست همکاری عمده و مشاوره رایگان';
+      if ($id('uiShowChassis')) $id('uiShowChassis').checked = ui.showChassis !== false;
     }
 
     function saveCustomerUiSettings(silent) {
@@ -3044,6 +3078,11 @@
         giftWrapPrice: Math.max(0, numIn($id('uiGiftPrice').value)),
         wholesaleBoxOn: !!$id('uiWholesaleOn').checked,
         wholesaleBoxText: ($id('uiWholesaleText').value || '').trim().slice(0, 180) || 'برای همکاری عمده مشخصات خودتون رو برای ما بفرستید',
+        wholesaleBtnText: ($id('uiWholesaleBtnText') && $id('uiWholesaleBtnText').value || '').trim().slice(0, 80) || 'درخواست همکاری عمده و مشاوره رایگان',
+        shopLocation: ($id('uiShopLocation') && $id('uiShopLocation').value || '').trim().slice(0, 260),
+        defaultShip: ($id('uiDefaultShip') && $id('uiDefaultShip').value) || 'post',
+        showChassis: $id('uiShowChassis') ? !!$id('uiShowChassis').checked : true,
+        promoRulesText: ($id('uiPromoText') && $id('uiPromoText').value || '').trim().slice(0, 200),
         discountCodes: [],
         brandStripDesc: ($id('uiStripDesc').value || '').trim().slice(0, 160),
         checkoutHint: ($id('uiCheckoutHint').value || '').trim().slice(0, 260),

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https: http:; base-uri 'none'; form-action 'none';" />
   <title>یادورا (YADORA) — سفارش آنلاین قاب و چاپ عکس</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
@@ -79,7 +79,7 @@
       color: var(--text);
       font-size: 15px;
       line-height: 1.55;
-      padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     body.sheet-open { overflow: hidden; }
@@ -901,6 +901,52 @@
     .promo-strip { display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 12px; margin-bottom: 12px; border-radius: 13px; background: var(--surface); border: 1px dashed var(--accent-border); color: var(--accent); font-size: 0.78rem; font-weight: 800; }
     .promo-chk-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--text); cursor: pointer; }
 
+  
+    .chassis-thumb-art {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: radial-gradient(circle at 30% 25%, #2a2620, #121216 80%);
+      padding: 10px;
+    }
+    .chassis-board-mock {
+      width: 62%; height: 60%; border-radius: 6px;
+      background: linear-gradient(145deg, #2d2c32, #18181d);
+      border: 2px solid var(--accent);
+      box-shadow: 4px 5px 0 rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #faf7f0;
+    }
+    .chassis-board-size { font-size: 0.92rem; font-weight: 800; color: var(--accent); }
+    .chassis-board-sub { font-size: 0.62rem; color: #b7afa0; margin-top: 2px; }
+    .pickup-workshop-box {
+      padding: 12px 13px; border-radius: 14px; margin-bottom: 12px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pickup-workshop-title { font-size: 0.84rem; font-weight: 800; color: var(--accent); }
+    .pickup-workshop-addr { font-size: 0.8rem; color: var(--text); line-height: 1.6; }
+
+  
+    .floating-cart-btn {
+      position: fixed; inset-inline-start: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 45;
+      min-width: 60px; height: 60px; padding: 0 16px; border-radius: 30px; border: 1.5px solid var(--accent-border);
+      background: linear-gradient(135deg, var(--accent), #a67c3b); color: var(--on-accent); font: inherit; font-size: 0.82rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(var(--g0), 0.16); transition: transform 140ms var(--ease);
+    }
+    .floating-cart-btn:active { transform: scale(0.94); }
+    .fab-badge {
+      position: absolute; top: -5px; inset-inline-end: -5px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      background: var(--danger); color: #ffffff; font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--bg);
+    }
+    .cart-back-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .btn-back-shop { min-height: 40px; padding: 7px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .cart-submit-card {
+      position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 35; background: var(--surface-elevated);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid var(--accent-border); border-radius: 18px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); margin-top: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -980,8 +1026,12 @@
       </div>
     </section>
 
-    <!-- صفحه ۲: سبد سفارش -->
-    <section id="view-cart" class="view" aria-label="سبد سفارش">
+    <!-- صفحه ۲: سبد خرید و تکمیل نهایی سفارش -->
+    <section id="view-cart" class="view" aria-label="سبد سفارش و ثبت نهایی">
+      <div class="cart-back-bar">
+        <button type="button" id="backToShopBtn" class="btn-back-shop">→ بازگشت به فروشگاه</button>
+        <span style="font-size:0.86rem;font-weight:800;color:var(--accent);">سبد خرید و تکمیل سفارش</span>
+      </div>
       <div class="card">
         <div class="card-head">
           <h2>اقلام انتخاب‌شده</h2>
@@ -1001,10 +1051,7 @@
           افزودن سایز یا مدل دلخواه
         </button>
       </div>
-    </section>
 
-    <!-- صفحه ۳: تکمیل و ارسال -->
-    <section id="view-checkout" class="view" aria-label="مشخصات سفارش‌دهنده و ارسال">
       <div class="card">
         <div class="card-head"><h2>مشخصات سفارش‌دهنده</h2></div>
         <div class="field-grid">
@@ -1024,13 +1071,19 @@
       <div class="card">
         <div class="card-head"><h2>نحوه تحویل و ارسال</h2></div>
         <div id="shipOptions" class="ship-grid" role="radiogroup" aria-label="نحوه ارسال"></div>
-        <div class="field">
-          <label id="addrLabel" for="buyerAddr">آدرس تحویل (اختیاری)</label>
+        <div id="pickupWorkshopCard" class="pickup-workshop-box hidden">
+          <div class="pickup-workshop-title">🏭 آدرس و لوکیشن کارگاه یادورا (تحویل حضوری)</div>
+          <div id="pickupWorkshopAddr" class="pickup-workshop-addr"></div>
+          <div id="pickupWorkshopPhone" class="cart-sub"></div>
+          <button type="button" id="pickupLocBtn" class="btn-primary" style="width:100%;">🗺️ مشاهده لوکیشن کارگاه روی نقشه</button>
+        </div>
+        <div id="addrFieldWrap" class="field">
+          <label id="addrLabel" for="buyerAddr">آدرس کامل تحویل * (الزامی)</label>
           <textarea id="buyerAddr" class="input" maxlength="260" placeholder="استان، شهر، خیابان، پلاک و واحد" aria-describedby="buyerAddrErr"></textarea>
           <p id="buyerAddrErr" class="field-err" role="alert"></p>
         </div>
         <div class="field-grid">
-          <div class="field">
+          <div id="postalFieldWrap" class="field">
             <label for="buyerPostal">کد پستی (اختیاری)</label>
             <input id="buyerPostal" class="input num" type="text" inputmode="numeric" maxlength="12" placeholder="۱۰ رقمی" />
           </div>
@@ -1048,7 +1101,6 @@
           <button type="button" id="applyDiscBtn" class="btn-primary" style="min-width:92px;">اعمال</button>
         </div>
         <div id="discStatus" class="disc-status hidden"></div>
-        <label id="firstOrderWrap" class="promo-chk-row hidden"><input type="checkbox" id="firstOrderCheck" /><span>این اولین خرید من از یادورا است (اعمال تخفیف اولین خرید)</span></label>
         <div id="freeShipStatus" class="disc-status ok hidden"></div>
       </div>
 
@@ -1057,6 +1109,16 @@
         <div class="card-head"><h2>اطلاعات تماس و کارگاه</h2></div>
         <div id="contactPhoneLine" class="cart-sub" style="margin-bottom:4px;"></div>
         <div id="contactAddrLine" class="cart-sub"></div>
+      </div>
+      <div class="cart-submit-card">
+        <div class="checkout-summary">
+          <span id="checkoutLabel" class="checkout-label">سبد سفارش خالی است</span>
+          <span id="checkoutAmount" class="checkout-amount num">۰ تومان</span>
+        </div>
+        <button type="button" id="ctaBtn" class="btn-primary">
+          <span id="ctaText">پرداخت و ثبت نهایی</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
       </div>
     </section>
 
@@ -1120,7 +1182,7 @@
                 <button type="button" id="shPhotoRemoveBtn" class="photo-mini-btn del">حذف</button>
               </div>
             </div>
-            <div class="upload-hint-note">پس از ثبت سفارش، فایل اصلی با کیفیت کامل در چت بات دریافت و به سفارش شما ضمیمه می‌شود.</div>
+            <div class="upload-hint-note">عکس انتخابی شما با کیفیت اصلی و بدون فشرده‌سازی هم‌زمان با ثبت سفارش ارسال می‌شود (نیازی به ارسال مجدد نیست).</div>
           </div>
         </div>
 
@@ -1186,34 +1248,12 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- نوار چسبان جمع کل سبد -->
-  <div class="checkout-bar">
-    <div class="checkout-summary">
-      <span id="checkoutLabel" class="checkout-label">سبد سفارش خالی است</span>
-      <span id="checkoutAmount" class="checkout-amount num">۰ تومان</span>
-    </div>
-    <button type="button" id="ctaBtn" class="btn-primary">
-      <span id="ctaText">مشاهده سبد</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
-  </div>
-
-  <!-- نوار ناوبری پایین -->
-  <nav class="bottom-nav" aria-label="ناوبری بخش‌ها">
-    <button type="button" class="nav-item active" data-view="catalog">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
-      <span>قاب و چاپ</span>
-    </button>
-    <button type="button" class="nav-item" data-view="cart">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span>سبد سفارش</span>
-      <span id="cartBadge" class="nav-badge hidden num">۰</span>
-    </button>
-    <button type="button" class="nav-item" data-view="checkout">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
-      <span>ارسال و ثبت</span>
-    </button>
-  </nav>
+  <!-- آیکون سبد خرید معلق -->
+  <button type="button" id="floatingCartBtn" class="floating-cart-btn" aria-label="باز کردن سبد خرید">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span id="fabLabel">سبد خرید</span>
+    <span id="cartBadge" class="fab-badge hidden num">۰</span>
+  </button>
 
   <template id="tpl-plus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></template>
   <template id="tpl-minus"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></template>
@@ -1224,7 +1264,7 @@
       'use strict';
 
       const DEFAULT_LOGO = 'data:image/jpeg;base64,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';
-      const FALLBACK_CATALOG = {"version": 11, "updatedAt": "۱۴۰۵/۱۰/۰۷", "brandTitle": "یادورا", "brandEn": "YADORA", "brandSlogan": "هر خاطره، یک یادگار", "brandSub": "تولیدی قاب عکس و چاپ عکس در تنوع سایز و مدل", "brandPhone": "09105677202", "brandAddress": "استان البرز ، شهرستان نظر آباد", "brandLogo": "", "theme": "dark", "palette": "gold", "tierNames": {"lab": "تعرفه عمده", "photo": "تعرفه همکار", "retail": "تعرفه تکی"}, "listNames": {"A": "انواع قاب و شاسی", "B": "چاپ عکس"}, "frameModels": [{"code": "Y-501", "name": "طلایی منبت کلاسیک", "width": "پروفیل ۵ سانتی", "swatch": "#b89050", "image": "frames/y501.jpg", "active": true}, {"code": "Y-502", "name": "نقره‌ای براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#c0c5ce", "image": "frames/y502.jpg", "active": true}, {"code": "Y-503", "name": "طلایی براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#d4af37", "image": "frames/y503.jpg", "active": true}, {"code": "Y-504", "name": "مشکی براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#1c1c1e", "image": "frames/y504.jpg", "active": true}, {"code": "Y-505", "name": "چوب قهوه‌ای موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#5c3a21", "image": "frames/y505.jpg", "active": true}, {"code": "Y-506", "name": "نقره‌ای مات گود", "width": "پروفیل ۵ سانتی", "swatch": "#8e9299", "image": "frames/y506.jpg", "active": true}, {"code": "Y-507", "name": "مشکی مات گود", "width": "پروفیل ۵ سانتی", "swatch": "#141416", "image": "frames/y507.jpg", "active": true}, {"code": "Y-508", "name": "سفید مات ساده", "width": "پروفیل ۵ سانتی", "swatch": "#f5f3ee", "image": "frames/y508.jpg", "active": true}, {"code": "Y-509", "name": "مشکی طلایی نگین‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#3a2d1d", "image": "frames/y509.jpg", "active": true}, {"code": "Y-510", "name": "سفید نقره‌ای ورساچه", "width": "پروفیل ۵ سانتی", "swatch": "#dcdde1", "image": "frames/y510.jpg", "active": true}, {"code": "Y-511", "name": "مشکی طلایی گل‌برجسته", "width": "پروفیل ۵ سانتی", "swatch": "#7a5c28", "image": "frames/y511.jpg", "active": true}, {"code": "Y-512", "name": "کرم پتینه طلایی", "width": "پروفیل ۵ سانتی", "swatch": "#e3d6b8", "image": "frames/y512.jpg", "active": true}, {"code": "Y-513", "name": "قهوه‌ای سوخته نوار طلایی", "width": "پروفیل ۵ سانتی", "swatch": "#3b2314", "image": "frames/y513.jpg", "active": true}, {"code": "Y-514", "name": "سفید صدفی نوار نقره‌ای", "width": "پروفیل ۵ سانتی", "swatch": "#eae8e3", "image": "frames/y514.jpg", "active": true}, {"code": "Y-301", "name": "سفید ساده مات", "width": "پروفیل ۳ سانتی", "swatch": "#f4f4f2", "image": "frames/y301.jpg", "active": true}, {"code": "Y-302", "name": "مشکی طلایی منبت", "width": "پروفیل ۳ سانتی", "swatch": "#4a3820", "image": "frames/y302.jpg", "active": true}, {"code": "Y-303", "name": "مشکی مات ساده", "width": "پروفیل ۳ سانتی", "swatch": "#1e1e20", "image": "frames/y303.jpg", "active": true}, {"code": "Y-304", "name": "چوب گردویی روشن", "width": "پروفیل ۳ سانتی", "swatch": "#7b4b2a", "image": "frames/y304.jpg", "active": true}, {"code": "Y-305", "name": "طوسی بافت‌دار", "width": "پروفیل ۳ سانتی", "swatch": "#c5c7c9", "image": "frames/y305.jpg", "active": true}, {"code": "Y-306", "name": "چوب قهوه‌ای تیره", "width": "پروفیل ۳ سانتی", "swatch": "#4a2e1d", "image": "frames/y306.jpg", "active": true}, {"code": "Y-307", "name": "چوب فندقی خط طلایی", "width": "پروفیل ۳ سانتی", "swatch": "#52301a", "image": "frames/y307.jpg", "active": true}, {"code": "Y-308", "name": "چوب راش روشن", "width": "پروفیل ۳ سانتی", "swatch": "#c89f72", "image": "frames/y308.jpg", "active": true}, {"code": "Y-309", "name": "چوب ونگه تیره", "width": "پروفیل ۳ سانتی", "swatch": "#332218", "image": "frames/y309.jpg", "active": true}, {"code": "Y-201", "name": "مشکی طلایی ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#4d3a1e", "image": "frames/y201.jpg", "active": true}, {"code": "Y-202", "name": "سفید براق ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#f7f7f5", "image": "frames/y202.jpg", "active": true}, {"code": "Y-203", "name": "طلایی پتینه بافت‌دار", "width": "پروفیل ۲ سانتی", "swatch": "#b59449", "image": "frames/y203.jpg", "active": true}, {"code": "Y-204", "name": "طرح موزاییک قهوه‌ای", "width": "پروفیل ۲ سانتی", "swatch": "#5c3d2e", "image": "frames/y204.jpg", "active": true}, {"code": "Y-205", "name": "مشکی شیاردار (راه‌راه)", "width": "پروفیل ۲ سانتی", "swatch": "#222326", "image": "frames/y205.jpg", "active": true}, {"code": "Y-206", "name": "سفید براق ساده", "width": "پروفیل ۲ سانتی", "swatch": "#ffffff", "image": "frames/y206.jpg", "active": true}, {"code": "Y-207", "name": "مشکی براق ساده", "width": "پروفیل ۲ سانتی", "swatch": "#151517", "image": "frames/y207.jpg", "active": true}, {"code": "Y-208", "name": "قهوه‌ای تیره ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#3a2820", "image": "frames/y208.jpg", "active": true}, {"code": "Y-209", "name": "چوب گردویی ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#6b4226", "image": "frames/y209.jpg", "active": true}, {"code": "Y-210", "name": "صورتی پاستلی", "width": "پروفیل ۲ سانتی", "swatch": "#e8a5a8", "image": "frames/y210.jpg", "active": true}, {"code": "Y-211", "name": "آبی نعنایی (تیفانی)", "width": "پروفیل ۲ سانتی", "swatch": "#b8d4cf", "image": "frames/y211.jpg", "active": true}, {"code": "Y-212", "name": "طلایی کهنه ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#8a7038", "image": "frames/y212.jpg", "active": true}], "categoriesA": [{"id": "f0", "name": "قاب ۲×۲ PVC", "items": [{"id": "f_0_0", "size": "9*13", "prices": {"retail": 229000, "photo": 154000, "lab": 143000}}, {"id": "f_0_1", "size": "10*15", "prices": {"retail": 262000, "photo": 177000, "lab": 164000}}, {"id": "f_0_2", "size": "13*18", "prices": {"retail": 298000, "photo": 201000, "lab": 186000}}, {"id": "f_0_3", "size": "15*20", "prices": {"retail": 339000, "photo": 229000, "lab": 212000}}, {"id": "f_0_4", "size": "20*20", "prices": {"retail": 344000, "photo": 232000, "lab": 215000}}, {"id": "f_0_5", "size": "20*25", "prices": {"retail": 352000, "photo": 238000, "lab": 220000}}, {"id": "f_0_6", "size": "20*30", "prices": {"retail": 371000, "photo": 251000, "lab": 232000}}, {"id": "f_0_7", "size": "24*30", "prices": {"retail": 381000, "photo": 257000, "lab": 238000}}, {"id": "f_0_8", "size": "25*35", "prices": {"retail": 392000, "photo": 265000, "lab": 245000}}, {"id": "f_0_9", "size": "30*30", "prices": {"retail": 421000, "photo": 284000, "lab": 263000}}, {"id": "f_0_10", "size": "30*40", "prices": {"retail": 544000, "photo": 367000, "lab": 340000}}, {"id": "f_0_11", "size": "30*45", "prices": {"retail": 611000, "photo": 413000, "lab": 382000}}, {"id": "f_0_12", "size": "35*50", "prices": {"retail": 656000, "photo": 443000, "lab": 410000}}, {"id": "f_0_13", "size": "30*60", "prices": {"retail": 755000, "photo": 510000, "lab": 472000}}, {"id": "f_0_14", "size": "40*50", "prices": {"retail": 755000, "photo": 510000, "lab": 472000}}, {"id": "f_0_15", "size": "40*60", "prices": {"retail": 829000, "photo": 559000, "lab": 518000}}, {"id": "f_0_16", "size": "50*60", "prices": {"retail": 1002000, "photo": 676000, "lab": 626000}}, {"id": "f_0_17", "size": "50*70", "prices": {"retail": 1114000, "photo": 752000, "lab": 696000}}, {"id": "f_0_18", "size": "60*90", "prices": {"retail": 1355000, "photo": 915000, "lab": 847000}}, {"id": "f_0_19", "size": "100*70", "prices": {"retail": 1651000, "photo": 1115000, "lab": 1032000}}]}, {"id": "f1", "name": "قاب ۳ سانتی PVC", "items": [{"id": "f_1_0", "size": "10*15", "prices": {"retail": 298000, "photo": 201000, "lab": 186000}}, {"id": "f_1_1", "size": "13*18", "prices": {"retail": 352000, "photo": 238000, "lab": 220000}}, {"id": "f_1_2", "size": "15*20", "prices": {"retail": 371000, "photo": 251000, "lab": 232000}}, {"id": "f_1_3", "size": "20*25", "prices": {"retail": 408000, "photo": 275000, "lab": 255000}}, {"id": "f_1_4", "size": "20*30", "prices": {"retail": 443000, "photo": 299000, "lab": 277000}}, {"id": "f_1_5", "size": "24*30", "prices": {"retail": 475000, "photo": 321000, "lab": 297000}}, {"id": "f_1_6", "size": "25*35", "prices": {"retail": 496000, "photo": 335000, "lab": 310000}}, {"id": "f_1_7", "size": "30*30", "prices": {"retail": 533000, "photo": 360000, "lab": 333000}}, {"id": "f_1_8", "size": "30*40", "prices": {"retail": 619000, "photo": 418000, "lab": 387000}}, {"id": "f_1_9", "size": "30*45", "prices": {"retail": 658000, "photo": 444000, "lab": 411000}}, {"id": "f_1_10", "size": "35*50", "prices": {"retail": 811000, "photo": 548000, "lab": 507000}}, {"id": "f_1_11", "size": "30*60", "prices": {"retail": 840000, "photo": 567000, "lab": 525000}}, {"id": "f_1_12", "size": "40*50", "prices": {"retail": 840000, "photo": 567000, "lab": 525000}}, {"id": "f_1_13", "size": "40*60", "prices": {"retail": 946000, "photo": 638000, "lab": 591000}}, {"id": "f_1_14", "size": "50*60", "prices": {"retail": 1125000, "photo": 759000, "lab": 703000}}, {"id": "f_1_15", "size": "50*70", "prices": {"retail": 1253000, "photo": 846000, "lab": 783000}}, {"id": "f_1_16", "size": "60*90", "prices": {"retail": 1634000, "photo": 1103000, "lab": 1021000}}, {"id": "f_1_17", "size": "100*70", "prices": {"retail": 2099000, "photo": 1417000, "lab": 1312000}}]}, {"id": "f2", "name": "قاب ۵ سانتی PVC", "items": [{"id": "f_2_0", "size": "20*25", "prices": {"retail": 619000, "photo": 418000, "lab": 387000}}, {"id": "f_2_1", "size": "20*30", "prices": {"retail": 650000, "photo": 438000, "lab": 406000}}, {"id": "f_2_2", "size": "24*30", "prices": {"retail": 725000, "photo": 489000, "lab": 453000}}, {"id": "f_2_3", "size": "25*35", "prices": {"retail": 742000, "photo": 501000, "lab": 464000}}, {"id": "f_2_4", "size": "30*30", "prices": {"retail": 829000, "photo": 559000, "lab": 518000}}, {"id": "f_2_5", "size": "30*40", "prices": {"retail": 896000, "photo": 605000, "lab": 560000}}, {"id": "f_2_6", "size": "30*42", "prices": {"retail": 934000, "photo": 631000, "lab": 584000}}, {"id": "f_2_7", "size": "30*45", "prices": {"retail": 954000, "photo": 644000, "lab": 596000}}, {"id": "f_2_8", "size": "35*50", "prices": {"retail": 1125000, "photo": 759000, "lab": 703000}}, {"id": "f_2_9", "size": "30*60", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "f_2_10", "size": "40*50", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "f_2_11", "size": "40*60", "prices": {"retail": 1261000, "photo": 851000, "lab": 788000}}, {"id": "f_2_12", "size": "50*60", "prices": {"retail": 1384000, "photo": 934000, "lab": 865000}}, {"id": "f_2_13", "size": "50*70", "prices": {"retail": 1584000, "photo": 1069000, "lab": 990000}}, {"id": "f_2_14", "size": "50*80", "prices": {"retail": 1690000, "photo": 1140000, "lab": 1056000}}, {"id": "f_2_15", "size": "60*80", "prices": {"retail": 1898000, "photo": 1281000, "lab": 1186000}}, {"id": "f_2_16", "size": "60*90", "prices": {"retail": 2099000, "photo": 1417000, "lab": 1312000}}, {"id": "f_2_17", "size": "100*70", "prices": {"retail": 2405000, "photo": 1623000, "lab": 1503000}}]}, {"id": "f3", "name": "پایه پشتی ( رومیزی)", "items": [{"id": "f_3_0", "size": "10*15", "prices": {"retail": 64000, "photo": 44000, "lab": 40000}}, {"id": "f_3_1", "size": "13*18", "prices": {"retail": 84000, "photo": 57000, "lab": 52000}}, {"id": "f_3_2", "size": "16*21", "prices": {"retail": 94000, "photo": 63000, "lab": 59000}}, {"id": "f_3_3", "size": "20*30", "prices": {"retail": 117000, "photo": 79000, "lab": 73000}}, {"id": "f_3_4", "size": "30*40", "prices": {"retail": 211000, "photo": 143000, "lab": 132000}}]}, {"id": "p0", "name": "شاسی ۸ میل دور نوار دو شیار", "items": [{"id": "p_0_0", "size": "10*15", "prices": {"retail": 67000, "photo": 46000, "lab": 42000}}, {"id": "p_0_1", "size": "13*18", "prices": {"retail": 94000, "photo": 63000, "lab": 59000}}, {"id": "p_0_2", "size": "21*16", "prices": {"retail": 117000, "photo": 79000, "lab": 73000}}, {"id": "p_0_3", "size": "25*20", "prices": {"retail": 195000, "photo": 132000, "lab": 122000}}, {"id": "p_0_4", "size": "20*30", "prices": {"retail": 224000, "photo": 152000, "lab": 140000}}, {"id": "p_0_5", "size": "30*40", "prices": {"retail": 439000, "photo": 297000, "lab": 274000}}, {"id": "p_0_6", "size": "35*45", "prices": {"retail": 491000, "photo": 333000, "lab": 307000}}, {"id": "p_0_7", "size": "40*60", "prices": {"retail": 887000, "photo": 601000, "lab": 555000}}, {"id": "p_0_8", "size": "50*70", "prices": {"retail": 1258000, "photo": 851000, "lab": 787000}}, {"id": "p_0_9", "size": "60*90", "prices": {"retail": 1911000, "photo": 1294000, "lab": 1196000}}, {"id": "p_0_10", "size": "100*70", "prices": {"retail": 2516000, "photo": 1703000, "lab": 1574000}}]}], "categoriesB": [{"id": "p_matte", "name": "چاپ عکس مات", "items": [{"id": "pm_0", "size": "9*13", "prices": {"retail": 56000, "photo": 38000, "lab": 35000}}, {"id": "pm_1", "size": "10*15", "prices": {"retail": 67000, "photo": 45000, "lab": 42000}}, {"id": "pm_2", "size": "13*18", "prices": {"retail": 88000, "photo": 59000, "lab": 55000}}, {"id": "pm_3", "size": "15*20", "prices": {"retail": 112000, "photo": 76000, "lab": 70000}}, {"id": "pm_4", "size": "20*20", "prices": {"retail": 128000, "photo": 86000, "lab": 80000}}, {"id": "pm_5", "size": "20*25", "prices": {"retail": 152000, "photo": 103000, "lab": 95000}}, {"id": "pm_6", "size": "20*30", "prices": {"retail": 184000, "photo": 124000, "lab": 115000}}, {"id": "pm_7", "size": "24*30", "prices": {"retail": 232000, "photo": 157000, "lab": 145000}}, {"id": "pm_8", "size": "25*35", "prices": {"retail": 280000, "photo": 189000, "lab": 175000}}, {"id": "pm_9", "size": "30*30", "prices": {"retail": 304000, "photo": 205000, "lab": 190000}}, {"id": "pm_10", "size": "30*40", "prices": {"retail": 368000, "photo": 248000, "lab": 230000}}, {"id": "pm_11", "size": "30*45", "prices": {"retail": 424000, "photo": 286000, "lab": 265000}}, {"id": "pm_12", "size": "35*50", "prices": {"retail": 528000, "photo": 356000, "lab": 330000}}, {"id": "pm_13", "size": "30*60", "prices": {"retail": 552000, "photo": 373000, "lab": 345000}}, {"id": "pm_14", "size": "40*50", "prices": {"retail": 616000, "photo": 416000, "lab": 385000}}, {"id": "pm_15", "size": "40*60", "prices": {"retail": 736000, "photo": 497000, "lab": 460000}}, {"id": "pm_16", "size": "50*60", "prices": {"retail": 896000, "photo": 605000, "lab": 560000}}, {"id": "pm_17", "size": "50*70", "prices": {"retail": 1040000, "photo": 702000, "lab": 650000}}, {"id": "pm_18", "size": "50*80", "prices": {"retail": 1184000, "photo": 799000, "lab": 740000}}, {"id": "pm_19", "size": "60*80", "prices": {"retail": 1408000, "photo": 950000, "lab": 880000}}, {"id": "pm_20", "size": "60*90", "prices": {"retail": 1568000, "photo": 1058000, "lab": 980000}}, {"id": "pm_21", "size": "100*70", "prices": {"retail": 2064000, "photo": 1393000, "lab": 1290000}}]}, {"id": "p_silk", "name": "چاپ عکس سیلک", "items": [{"id": "ps_0", "size": "9*13", "prices": {"retail": 63000, "photo": 42000, "lab": 39000}}, {"id": "ps_1", "size": "10*15", "prices": {"retail": 75000, "photo": 51000, "lab": 47000}}, {"id": "ps_2", "size": "13*18", "prices": {"retail": 99000, "photo": 67000, "lab": 62000}}, {"id": "ps_3", "size": "15*20", "prices": {"retail": 125000, "photo": 85000, "lab": 78000}}, {"id": "ps_4", "size": "20*20", "prices": {"retail": 143000, "photo": 97000, "lab": 90000}}, {"id": "ps_5", "size": "20*25", "prices": {"retail": 170000, "photo": 115000, "lab": 106000}}, {"id": "ps_6", "size": "20*30", "prices": {"retail": 206000, "photo": 139000, "lab": 129000}}, {"id": "ps_7", "size": "24*30", "prices": {"retail": 260000, "photo": 175000, "lab": 162000}}, {"id": "ps_8", "size": "25*35", "prices": {"retail": 314000, "photo": 212000, "lab": 196000}}, {"id": "ps_9", "size": "30*30", "prices": {"retail": 340000, "photo": 230000, "lab": 213000}}, {"id": "ps_10", "size": "30*40", "prices": {"retail": 412000, "photo": 278000, "lab": 258000}}, {"id": "ps_11", "size": "30*45", "prices": {"retail": 475000, "photo": 321000, "lab": 297000}}, {"id": "ps_12", "size": "35*50", "prices": {"retail": 591000, "photo": 399000, "lab": 370000}}, {"id": "ps_13", "size": "30*60", "prices": {"retail": 618000, "photo": 417000, "lab": 386000}}, {"id": "ps_14", "size": "40*50", "prices": {"retail": 690000, "photo": 466000, "lab": 431000}}, {"id": "ps_15", "size": "40*60", "prices": {"retail": 824000, "photo": 556000, "lab": 515000}}, {"id": "ps_16", "size": "50*60", "prices": {"retail": 1004000, "photo": 677000, "lab": 627000}}, {"id": "ps_17", "size": "50*70", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "ps_18", "size": "50*80", "prices": {"retail": 1326000, "photo": 895000, "lab": 829000}}, {"id": "ps_19", "size": "60*80", "prices": {"retail": 1577000, "photo": 1064000, "lab": 986000}}, {"id": "ps_20", "size": "60*90", "prices": {"retail": 1756000, "photo": 1185000, "lab": 1098000}}, {"id": "ps_21", "size": "100*70", "prices": {"retail": 2312000, "photo": 1560000, "lab": 1445000}}]}, {"id": "p_gloss", "name": "چاپ عکس براق", "items": [{"id": "pg_0", "size": "9*13", "prices": {"retail": 59000, "photo": 40000, "lab": 37000}}, {"id": "pg_1", "size": "10*15", "prices": {"retail": 71000, "photo": 48000, "lab": 44000}}, {"id": "pg_2", "size": "13*18", "prices": {"retail": 92000, "photo": 62000, "lab": 58000}}, {"id": "pg_3", "size": "15*20", "prices": {"retail": 118000, "photo": 79000, "lab": 74000}}, {"id": "pg_4", "size": "20*20", "prices": {"retail": 134000, "photo": 91000, "lab": 84000}}, {"id": "pg_5", "size": "20*25", "prices": {"retail": 160000, "photo": 108000, "lab": 100000}}, {"id": "pg_6", "size": "20*30", "prices": {"retail": 193000, "photo": 130000, "lab": 121000}}, {"id": "pg_7", "size": "24*30", "prices": {"retail": 244000, "photo": 164000, "lab": 152000}}, {"id": "pg_8", "size": "25*35", "prices": {"retail": 294000, "photo": 198000, "lab": 184000}}, {"id": "pg_9", "size": "30*30", "prices": {"retail": 319000, "photo": 215000, "lab": 200000}}, {"id": "pg_10", "size": "30*40", "prices": {"retail": 386000, "photo": 261000, "lab": 242000}}, {"id": "pg_11", "size": "30*45", "prices": {"retail": 445000, "photo": 301000, "lab": 278000}}, {"id": "pg_12", "size": "35*50", "prices": {"retail": 554000, "photo": 374000, "lab": 346000}}, {"id": "pg_13", "size": "30*60", "prices": {"retail": 580000, "photo": 391000, "lab": 362000}}, {"id": "pg_14", "size": "40*50", "prices": {"retail": 647000, "photo": 437000, "lab": 404000}}, {"id": "pg_15", "size": "40*60", "prices": {"retail": 773000, "photo": 522000, "lab": 483000}}, {"id": "pg_16", "size": "50*60", "prices": {"retail": 941000, "photo": 635000, "lab": 588000}}, {"id": "pg_17", "size": "50*70", "prices": {"retail": 1092000, "photo": 737000, "lab": 682000}}, {"id": "pg_18", "size": "50*80", "prices": {"retail": 1243000, "photo": 839000, "lab": 777000}}, {"id": "pg_19", "size": "60*80", "prices": {"retail": 1478000, "photo": 998000, "lab": 924000}}, {"id": "pg_20", "size": "60*90", "prices": {"retail": 1646000, "photo": 1111000, "lab": 1029000}}, {"id": "pg_21", "size": "100*70", "prices": {"retail": 2167000, "photo": 1463000, "lab": 1354000}}]}], "customerUi": {"announcementOn": true, "announcementText": "سلام خوش قلب ، مرسی از اعتمادت", "brandStripDesc": "تولید مستقیم قاب عکس و چاپ باکیفیت در سایزها و مدل‌های متنوع", "checkoutHint": "زمان آماده سازی 2 الی 3 روز کاری می باشد", "showListA": true, "showListB": true, "showFrameModels": true, "allowCustomOrders": true, "showContactCard": true, "enabledShips": ["pickup", "post"], "defaultWidth": "2", "enabledWidths": ["2", "3", "5"], "allowMatchingPrint": true, "allowPhotoUpload": true, "requirePhotoUpload": false, "orientOptions": ["عمودی", "افقی"], "matOptions": ["بدون پاسپارتو", "پاسپارتو سفید", "پاسپارتو مشکی"], "showNoteInput": true, "notePlaceholder": "توضیح دلخواه (مثلاً شیشه مات، آویز، پایه رومیزی...)", "bannerImage": "", "bannerLink": "", "matPrice": 60000, "giftWrapPrice": 45000, "wholesaleBoxOn": true, "wholesaleBoxText": "برای همکاری عمده مشخصات خودتون رو برای ما بفرستید", "discountCodes": [{"code": "YADORA10", "type": "pct", "value": 10, "active": true, "firstOrderOnly": true, "minSubtotal": 0}], "promoRules": {"firstOrderDiscountOn": true, "firstOrderDiscountPct": 10, "freeShippingOn": true, "freeShippingMinAmount": 4000000, "freeShippingText": "ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"}, "promoRulesText": "۱۰٪ تخفیف ویژه اولین خرید • ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"}};
+      const FALLBACK_CATALOG = {"version": 11, "updatedAt": "۱۴۰۵/۱۰/۰۷", "brandTitle": "یادورا", "brandEn": "YADORA", "brandSlogan": "هر خاطره، یک یادگار", "brandSub": "تولیدی قاب عکس و چاپ عکس در تنوع سایز و مدل", "brandPhone": "09105677202", "brandAddress": "استان البرز ، شهرستان نظر آباد", "brandLogo": "", "theme": "dark", "palette": "gold", "tierNames": {"lab": "تعرفه عمده", "photo": "تعرفه همکار", "retail": "تعرفه تکی"}, "listNames": {"A": "انواع قاب و شاسی", "B": "چاپ عکس"}, "frameModels": [{"code": "Y-501", "name": "طلایی منبت کلاسیک", "width": "پروفیل ۵ سانتی", "swatch": "#b89050", "image": "frames/y501.jpg", "active": true}, {"code": "Y-502", "name": "نقره‌ای براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#c0c5ce", "image": "frames/y502.jpg", "active": true}, {"code": "Y-503", "name": "طلایی براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#d4af37", "image": "frames/y503.jpg", "active": true}, {"code": "Y-504", "name": "مشکی براق موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#1c1c1e", "image": "frames/y504.jpg", "active": true}, {"code": "Y-505", "name": "چوب قهوه‌ای موج‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#5c3a21", "image": "frames/y505.jpg", "active": true}, {"code": "Y-506", "name": "نقره‌ای مات گود", "width": "پروفیل ۵ سانتی", "swatch": "#8e9299", "image": "frames/y506.jpg", "active": true}, {"code": "Y-507", "name": "مشکی مات گود", "width": "پروفیل ۵ سانتی", "swatch": "#141416", "image": "frames/y507.jpg", "active": true}, {"code": "Y-508", "name": "سفید مات ساده", "width": "پروفیل ۵ سانتی", "swatch": "#f5f3ee", "image": "frames/y508.jpg", "active": true}, {"code": "Y-509", "name": "مشکی طلایی نگین‌دار", "width": "پروفیل ۵ سانتی", "swatch": "#3a2d1d", "image": "frames/y509.jpg", "active": true}, {"code": "Y-510", "name": "سفید نقره‌ای ورساچه", "width": "پروفیل ۵ سانتی", "swatch": "#dcdde1", "image": "frames/y510.jpg", "active": true}, {"code": "Y-511", "name": "مشکی طلایی گل‌برجسته", "width": "پروفیل ۵ سانتی", "swatch": "#7a5c28", "image": "frames/y511.jpg", "active": true}, {"code": "Y-512", "name": "کرم پتینه طلایی", "width": "پروفیل ۵ سانتی", "swatch": "#e3d6b8", "image": "frames/y512.jpg", "active": true}, {"code": "Y-513", "name": "قهوه‌ای سوخته نوار طلایی", "width": "پروفیل ۵ سانتی", "swatch": "#3b2314", "image": "frames/y513.jpg", "active": true}, {"code": "Y-514", "name": "سفید صدفی نوار نقره‌ای", "width": "پروفیل ۵ سانتی", "swatch": "#eae8e3", "image": "frames/y514.jpg", "active": true}, {"code": "Y-301", "name": "سفید ساده مات", "width": "پروفیل ۳ سانتی", "swatch": "#f4f4f2", "image": "frames/y301.jpg", "active": true}, {"code": "Y-302", "name": "مشکی طلایی منبت", "width": "پروفیل ۳ سانتی", "swatch": "#4a3820", "image": "frames/y302.jpg", "active": true}, {"code": "Y-303", "name": "مشکی مات ساده", "width": "پروفیل ۳ سانتی", "swatch": "#1e1e20", "image": "frames/y303.jpg", "active": true}, {"code": "Y-304", "name": "چوب گردویی روشن", "width": "پروفیل ۳ سانتی", "swatch": "#7b4b2a", "image": "frames/y304.jpg", "active": true}, {"code": "Y-305", "name": "طوسی بافت‌دار", "width": "پروفیل ۳ سانتی", "swatch": "#c5c7c9", "image": "frames/y305.jpg", "active": true}, {"code": "Y-306", "name": "چوب قهوه‌ای تیره", "width": "پروفیل ۳ سانتی", "swatch": "#4a2e1d", "image": "frames/y306.jpg", "active": true}, {"code": "Y-307", "name": "چوب فندقی خط طلایی", "width": "پروفیل ۳ سانتی", "swatch": "#52301a", "image": "frames/y307.jpg", "active": true}, {"code": "Y-308", "name": "چوب راش روشن", "width": "پروفیل ۳ سانتی", "swatch": "#c89f72", "image": "frames/y308.jpg", "active": true}, {"code": "Y-309", "name": "چوب ونگه تیره", "width": "پروفیل ۳ سانتی", "swatch": "#332218", "image": "frames/y309.jpg", "active": true}, {"code": "Y-201", "name": "مشکی طلایی ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#4d3a1e", "image": "frames/y201.jpg", "active": true}, {"code": "Y-202", "name": "سفید براق ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#f7f7f5", "image": "frames/y202.jpg", "active": true}, {"code": "Y-203", "name": "طلایی پتینه بافت‌دار", "width": "پروفیل ۲ سانتی", "swatch": "#b59449", "image": "frames/y203.jpg", "active": true}, {"code": "Y-204", "name": "طرح موزاییک قهوه‌ای", "width": "پروفیل ۲ سانتی", "swatch": "#5c3d2e", "image": "frames/y204.jpg", "active": true}, {"code": "Y-205", "name": "مشکی شیاردار (راه‌راه)", "width": "پروفیل ۲ سانتی", "swatch": "#222326", "image": "frames/y205.jpg", "active": true}, {"code": "Y-206", "name": "سفید براق ساده", "width": "پروفیل ۲ سانتی", "swatch": "#ffffff", "image": "frames/y206.jpg", "active": true}, {"code": "Y-207", "name": "مشکی براق ساده", "width": "پروفیل ۲ سانتی", "swatch": "#151517", "image": "frames/y207.jpg", "active": true}, {"code": "Y-208", "name": "قهوه‌ای تیره ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#3a2820", "image": "frames/y208.jpg", "active": true}, {"code": "Y-209", "name": "چوب گردویی ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#6b4226", "image": "frames/y209.jpg", "active": true}, {"code": "Y-210", "name": "صورتی پاستلی", "width": "پروفیل ۲ سانتی", "swatch": "#e8a5a8", "image": "frames/y210.jpg", "active": true}, {"code": "Y-211", "name": "آبی نعنایی (تیفانی)", "width": "پروفیل ۲ سانتی", "swatch": "#b8d4cf", "image": "frames/y211.jpg", "active": true}, {"code": "Y-212", "name": "طلایی کهنه ظریف", "width": "پروفیل ۲ سانتی", "swatch": "#8a7038", "image": "frames/y212.jpg", "active": true}], "categoriesA": [{"id": "f0", "name": "قاب ۲×۲ PVC", "items": [{"id": "f_0_0", "size": "9*13", "prices": {"retail": 229000, "photo": 154000, "lab": 143000}}, {"id": "f_0_1", "size": "10*15", "prices": {"retail": 262000, "photo": 177000, "lab": 164000}}, {"id": "f_0_2", "size": "13*18", "prices": {"retail": 298000, "photo": 201000, "lab": 186000}}, {"id": "f_0_3", "size": "15*20", "prices": {"retail": 339000, "photo": 229000, "lab": 212000}}, {"id": "f_0_4", "size": "20*20", "prices": {"retail": 344000, "photo": 232000, "lab": 215000}}, {"id": "f_0_5", "size": "20*25", "prices": {"retail": 352000, "photo": 238000, "lab": 220000}}, {"id": "f_0_6", "size": "20*30", "prices": {"retail": 371000, "photo": 251000, "lab": 232000}}, {"id": "f_0_7", "size": "24*30", "prices": {"retail": 381000, "photo": 257000, "lab": 238000}}, {"id": "f_0_8", "size": "25*35", "prices": {"retail": 392000, "photo": 265000, "lab": 245000}}, {"id": "f_0_9", "size": "30*30", "prices": {"retail": 421000, "photo": 284000, "lab": 263000}}, {"id": "f_0_10", "size": "30*40", "prices": {"retail": 544000, "photo": 367000, "lab": 340000}}, {"id": "f_0_11", "size": "30*45", "prices": {"retail": 611000, "photo": 413000, "lab": 382000}}, {"id": "f_0_12", "size": "35*50", "prices": {"retail": 656000, "photo": 443000, "lab": 410000}}, {"id": "f_0_13", "size": "30*60", "prices": {"retail": 755000, "photo": 510000, "lab": 472000}}, {"id": "f_0_14", "size": "40*50", "prices": {"retail": 755000, "photo": 510000, "lab": 472000}}, {"id": "f_0_15", "size": "40*60", "prices": {"retail": 829000, "photo": 559000, "lab": 518000}}, {"id": "f_0_16", "size": "50*60", "prices": {"retail": 1002000, "photo": 676000, "lab": 626000}}, {"id": "f_0_17", "size": "50*70", "prices": {"retail": 1114000, "photo": 752000, "lab": 696000}}, {"id": "f_0_18", "size": "60*90", "prices": {"retail": 1355000, "photo": 915000, "lab": 847000}}, {"id": "f_0_19", "size": "100*70", "prices": {"retail": 1651000, "photo": 1115000, "lab": 1032000}}]}, {"id": "f1", "name": "قاب ۳ سانتی PVC", "items": [{"id": "f_1_0", "size": "10*15", "prices": {"retail": 298000, "photo": 201000, "lab": 186000}}, {"id": "f_1_1", "size": "13*18", "prices": {"retail": 352000, "photo": 238000, "lab": 220000}}, {"id": "f_1_2", "size": "15*20", "prices": {"retail": 371000, "photo": 251000, "lab": 232000}}, {"id": "f_1_3", "size": "20*25", "prices": {"retail": 408000, "photo": 275000, "lab": 255000}}, {"id": "f_1_4", "size": "20*30", "prices": {"retail": 443000, "photo": 299000, "lab": 277000}}, {"id": "f_1_5", "size": "24*30", "prices": {"retail": 475000, "photo": 321000, "lab": 297000}}, {"id": "f_1_6", "size": "25*35", "prices": {"retail": 496000, "photo": 335000, "lab": 310000}}, {"id": "f_1_7", "size": "30*30", "prices": {"retail": 533000, "photo": 360000, "lab": 333000}}, {"id": "f_1_8", "size": "30*40", "prices": {"retail": 619000, "photo": 418000, "lab": 387000}}, {"id": "f_1_9", "size": "30*45", "prices": {"retail": 658000, "photo": 444000, "lab": 411000}}, {"id": "f_1_10", "size": "35*50", "prices": {"retail": 811000, "photo": 548000, "lab": 507000}}, {"id": "f_1_11", "size": "30*60", "prices": {"retail": 840000, "photo": 567000, "lab": 525000}}, {"id": "f_1_12", "size": "40*50", "prices": {"retail": 840000, "photo": 567000, "lab": 525000}}, {"id": "f_1_13", "size": "40*60", "prices": {"retail": 946000, "photo": 638000, "lab": 591000}}, {"id": "f_1_14", "size": "50*60", "prices": {"retail": 1125000, "photo": 759000, "lab": 703000}}, {"id": "f_1_15", "size": "50*70", "prices": {"retail": 1253000, "photo": 846000, "lab": 783000}}, {"id": "f_1_16", "size": "60*90", "prices": {"retail": 1634000, "photo": 1103000, "lab": 1021000}}, {"id": "f_1_17", "size": "100*70", "prices": {"retail": 2099000, "photo": 1417000, "lab": 1312000}}]}, {"id": "f2", "name": "قاب ۵ سانتی PVC", "items": [{"id": "f_2_0", "size": "20*25", "prices": {"retail": 619000, "photo": 418000, "lab": 387000}}, {"id": "f_2_1", "size": "20*30", "prices": {"retail": 650000, "photo": 438000, "lab": 406000}}, {"id": "f_2_2", "size": "24*30", "prices": {"retail": 725000, "photo": 489000, "lab": 453000}}, {"id": "f_2_3", "size": "25*35", "prices": {"retail": 742000, "photo": 501000, "lab": 464000}}, {"id": "f_2_4", "size": "30*30", "prices": {"retail": 829000, "photo": 559000, "lab": 518000}}, {"id": "f_2_5", "size": "30*40", "prices": {"retail": 896000, "photo": 605000, "lab": 560000}}, {"id": "f_2_6", "size": "30*42", "prices": {"retail": 934000, "photo": 631000, "lab": 584000}}, {"id": "f_2_7", "size": "30*45", "prices": {"retail": 954000, "photo": 644000, "lab": 596000}}, {"id": "f_2_8", "size": "35*50", "prices": {"retail": 1125000, "photo": 759000, "lab": 703000}}, {"id": "f_2_9", "size": "30*60", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "f_2_10", "size": "40*50", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "f_2_11", "size": "40*60", "prices": {"retail": 1261000, "photo": 851000, "lab": 788000}}, {"id": "f_2_12", "size": "50*60", "prices": {"retail": 1384000, "photo": 934000, "lab": 865000}}, {"id": "f_2_13", "size": "50*70", "prices": {"retail": 1584000, "photo": 1069000, "lab": 990000}}, {"id": "f_2_14", "size": "50*80", "prices": {"retail": 1690000, "photo": 1140000, "lab": 1056000}}, {"id": "f_2_15", "size": "60*80", "prices": {"retail": 1898000, "photo": 1281000, "lab": 1186000}}, {"id": "f_2_16", "size": "60*90", "prices": {"retail": 2099000, "photo": 1417000, "lab": 1312000}}, {"id": "f_2_17", "size": "100*70", "prices": {"retail": 2405000, "photo": 1623000, "lab": 1503000}}]}, {"id": "f3", "name": "پایه پشتی ( رومیزی)", "items": [{"id": "f_3_0", "size": "10*15", "prices": {"retail": 64000, "photo": 44000, "lab": 40000}}, {"id": "f_3_1", "size": "13*18", "prices": {"retail": 84000, "photo": 57000, "lab": 52000}}, {"id": "f_3_2", "size": "16*21", "prices": {"retail": 94000, "photo": 63000, "lab": 59000}}, {"id": "f_3_3", "size": "20*30", "prices": {"retail": 117000, "photo": 79000, "lab": 73000}}, {"id": "f_3_4", "size": "30*40", "prices": {"retail": 211000, "photo": 143000, "lab": 132000}}]}, {"id": "p0", "name": "شاسی ۸ میل دور نوار دو شیار", "items": [{"id": "p_0_0", "size": "10*15", "prices": {"retail": 67000, "photo": 46000, "lab": 42000}}, {"id": "p_0_1", "size": "13*18", "prices": {"retail": 94000, "photo": 63000, "lab": 59000}}, {"id": "p_0_2", "size": "21*16", "prices": {"retail": 117000, "photo": 79000, "lab": 73000}}, {"id": "p_0_3", "size": "25*20", "prices": {"retail": 195000, "photo": 132000, "lab": 122000}}, {"id": "p_0_4", "size": "20*30", "prices": {"retail": 224000, "photo": 152000, "lab": 140000}}, {"id": "p_0_5", "size": "30*40", "prices": {"retail": 439000, "photo": 297000, "lab": 274000}}, {"id": "p_0_6", "size": "35*45", "prices": {"retail": 491000, "photo": 333000, "lab": 307000}}, {"id": "p_0_7", "size": "40*60", "prices": {"retail": 887000, "photo": 601000, "lab": 555000}}, {"id": "p_0_8", "size": "50*70", "prices": {"retail": 1258000, "photo": 851000, "lab": 787000}}, {"id": "p_0_9", "size": "60*90", "prices": {"retail": 1911000, "photo": 1294000, "lab": 1196000}}, {"id": "p_0_10", "size": "100*70", "prices": {"retail": 2516000, "photo": 1703000, "lab": 1574000}}]}], "categoriesB": [{"id": "p_matte", "name": "چاپ عکس مات", "items": [{"id": "pm_0", "size": "9*13", "prices": {"retail": 56000, "photo": 38000, "lab": 35000}}, {"id": "pm_1", "size": "10*15", "prices": {"retail": 67000, "photo": 45000, "lab": 42000}}, {"id": "pm_2", "size": "13*18", "prices": {"retail": 88000, "photo": 59000, "lab": 55000}}, {"id": "pm_3", "size": "15*20", "prices": {"retail": 112000, "photo": 76000, "lab": 70000}}, {"id": "pm_4", "size": "20*20", "prices": {"retail": 128000, "photo": 86000, "lab": 80000}}, {"id": "pm_5", "size": "20*25", "prices": {"retail": 152000, "photo": 103000, "lab": 95000}}, {"id": "pm_6", "size": "20*30", "prices": {"retail": 184000, "photo": 124000, "lab": 115000}}, {"id": "pm_7", "size": "24*30", "prices": {"retail": 232000, "photo": 157000, "lab": 145000}}, {"id": "pm_8", "size": "25*35", "prices": {"retail": 280000, "photo": 189000, "lab": 175000}}, {"id": "pm_9", "size": "30*30", "prices": {"retail": 304000, "photo": 205000, "lab": 190000}}, {"id": "pm_10", "size": "30*40", "prices": {"retail": 368000, "photo": 248000, "lab": 230000}}, {"id": "pm_11", "size": "30*45", "prices": {"retail": 424000, "photo": 286000, "lab": 265000}}, {"id": "pm_12", "size": "35*50", "prices": {"retail": 528000, "photo": 356000, "lab": 330000}}, {"id": "pm_13", "size": "30*60", "prices": {"retail": 552000, "photo": 373000, "lab": 345000}}, {"id": "pm_14", "size": "40*50", "prices": {"retail": 616000, "photo": 416000, "lab": 385000}}, {"id": "pm_15", "size": "40*60", "prices": {"retail": 736000, "photo": 497000, "lab": 460000}}, {"id": "pm_16", "size": "50*60", "prices": {"retail": 896000, "photo": 605000, "lab": 560000}}, {"id": "pm_17", "size": "50*70", "prices": {"retail": 1040000, "photo": 702000, "lab": 650000}}, {"id": "pm_18", "size": "50*80", "prices": {"retail": 1184000, "photo": 799000, "lab": 740000}}, {"id": "pm_19", "size": "60*80", "prices": {"retail": 1408000, "photo": 950000, "lab": 880000}}, {"id": "pm_20", "size": "60*90", "prices": {"retail": 1568000, "photo": 1058000, "lab": 980000}}, {"id": "pm_21", "size": "100*70", "prices": {"retail": 2064000, "photo": 1393000, "lab": 1290000}}]}, {"id": "p_silk", "name": "چاپ عکس سیلک", "items": [{"id": "ps_0", "size": "9*13", "prices": {"retail": 63000, "photo": 42000, "lab": 39000}}, {"id": "ps_1", "size": "10*15", "prices": {"retail": 75000, "photo": 51000, "lab": 47000}}, {"id": "ps_2", "size": "13*18", "prices": {"retail": 99000, "photo": 67000, "lab": 62000}}, {"id": "ps_3", "size": "15*20", "prices": {"retail": 125000, "photo": 85000, "lab": 78000}}, {"id": "ps_4", "size": "20*20", "prices": {"retail": 143000, "photo": 97000, "lab": 90000}}, {"id": "ps_5", "size": "20*25", "prices": {"retail": 170000, "photo": 115000, "lab": 106000}}, {"id": "ps_6", "size": "20*30", "prices": {"retail": 206000, "photo": 139000, "lab": 129000}}, {"id": "ps_7", "size": "24*30", "prices": {"retail": 260000, "photo": 175000, "lab": 162000}}, {"id": "ps_8", "size": "25*35", "prices": {"retail": 314000, "photo": 212000, "lab": 196000}}, {"id": "ps_9", "size": "30*30", "prices": {"retail": 340000, "photo": 230000, "lab": 213000}}, {"id": "ps_10", "size": "30*40", "prices": {"retail": 412000, "photo": 278000, "lab": 258000}}, {"id": "ps_11", "size": "30*45", "prices": {"retail": 475000, "photo": 321000, "lab": 297000}}, {"id": "ps_12", "size": "35*50", "prices": {"retail": 591000, "photo": 399000, "lab": 370000}}, {"id": "ps_13", "size": "30*60", "prices": {"retail": 618000, "photo": 417000, "lab": 386000}}, {"id": "ps_14", "size": "40*50", "prices": {"retail": 690000, "photo": 466000, "lab": 431000}}, {"id": "ps_15", "size": "40*60", "prices": {"retail": 824000, "photo": 556000, "lab": 515000}}, {"id": "ps_16", "size": "50*60", "prices": {"retail": 1004000, "photo": 677000, "lab": 627000}}, {"id": "ps_17", "size": "50*70", "prices": {"retail": 1165000, "photo": 786000, "lab": 728000}}, {"id": "ps_18", "size": "50*80", "prices": {"retail": 1326000, "photo": 895000, "lab": 829000}}, {"id": "ps_19", "size": "60*80", "prices": {"retail": 1577000, "photo": 1064000, "lab": 986000}}, {"id": "ps_20", "size": "60*90", "prices": {"retail": 1756000, "photo": 1185000, "lab": 1098000}}, {"id": "ps_21", "size": "100*70", "prices": {"retail": 2312000, "photo": 1560000, "lab": 1445000}}]}, {"id": "p_gloss", "name": "چاپ عکس براق", "items": [{"id": "pg_0", "size": "9*13", "prices": {"retail": 59000, "photo": 40000, "lab": 37000}}, {"id": "pg_1", "size": "10*15", "prices": {"retail": 71000, "photo": 48000, "lab": 44000}}, {"id": "pg_2", "size": "13*18", "prices": {"retail": 92000, "photo": 62000, "lab": 58000}}, {"id": "pg_3", "size": "15*20", "prices": {"retail": 118000, "photo": 79000, "lab": 74000}}, {"id": "pg_4", "size": "20*20", "prices": {"retail": 134000, "photo": 91000, "lab": 84000}}, {"id": "pg_5", "size": "20*25", "prices": {"retail": 160000, "photo": 108000, "lab": 100000}}, {"id": "pg_6", "size": "20*30", "prices": {"retail": 193000, "photo": 130000, "lab": 121000}}, {"id": "pg_7", "size": "24*30", "prices": {"retail": 244000, "photo": 164000, "lab": 152000}}, {"id": "pg_8", "size": "25*35", "prices": {"retail": 294000, "photo": 198000, "lab": 184000}}, {"id": "pg_9", "size": "30*30", "prices": {"retail": 319000, "photo": 215000, "lab": 200000}}, {"id": "pg_10", "size": "30*40", "prices": {"retail": 386000, "photo": 261000, "lab": 242000}}, {"id": "pg_11", "size": "30*45", "prices": {"retail": 445000, "photo": 301000, "lab": 278000}}, {"id": "pg_12", "size": "35*50", "prices": {"retail": 554000, "photo": 374000, "lab": 346000}}, {"id": "pg_13", "size": "30*60", "prices": {"retail": 580000, "photo": 391000, "lab": 362000}}, {"id": "pg_14", "size": "40*50", "prices": {"retail": 647000, "photo": 437000, "lab": 404000}}, {"id": "pg_15", "size": "40*60", "prices": {"retail": 773000, "photo": 522000, "lab": 483000}}, {"id": "pg_16", "size": "50*60", "prices": {"retail": 941000, "photo": 635000, "lab": 588000}}, {"id": "pg_17", "size": "50*70", "prices": {"retail": 1092000, "photo": 737000, "lab": 682000}}, {"id": "pg_18", "size": "50*80", "prices": {"retail": 1243000, "photo": 839000, "lab": 777000}}, {"id": "pg_19", "size": "60*80", "prices": {"retail": 1478000, "photo": 998000, "lab": 924000}}, {"id": "pg_20", "size": "60*90", "prices": {"retail": 1646000, "photo": 1111000, "lab": 1029000}}, {"id": "pg_21", "size": "100*70", "prices": {"retail": 2167000, "photo": 1463000, "lab": 1354000}}]}], "customerUi": {"announcementOn": true, "announcementText": "سلام خوش قلب ، مرسی از اعتمادت", "brandStripDesc": "تولید مستقیم قاب عکس و چاپ باکیفیت در سایزها و مدل‌های متنوع", "checkoutHint": "زمان آماده سازی 2 الی 3 روز کاری می باشد", "showListA": true, "showListB": true, "showFrameModels": true, "allowCustomOrders": true, "showContactCard": true, "enabledShips": ["post", "pickup"], "defaultWidth": "2", "enabledWidths": ["2", "3", "5"], "allowMatchingPrint": true, "allowPhotoUpload": true, "requirePhotoUpload": false, "orientOptions": ["عمودی", "افقی"], "matOptions": ["بدون پاسپارتو", "پاسپارتو سفید", "پاسپارتو مشکی"], "showNoteInput": true, "notePlaceholder": "توضیح دلخواه (مثلاً شیشه مات، آویز، پایه رومیزی...)", "bannerImage": "", "bannerLink": "", "matPrice": 60000, "giftWrapPrice": 45000, "wholesaleBoxOn": true, "wholesaleBoxText": "برای همکاری عمده مشخصات خودتون رو برای ما بفرستید", "discountCodes": [{"code": "YADORA10", "type": "pct", "value": 10, "active": true, "firstOrderOnly": true, "minSubtotal": 0}], "promoRules": {"firstOrderDiscountOn": true, "firstOrderDiscountPct": 10, "freeShippingOn": true, "freeShippingMinAmount": 4000000, "freeShippingText": "ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"}, "promoRulesText": "۱۰٪ تخفیف ویژه اولین خرید • ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"}};
       const MAX_BYTES = 4096;
 
       const PALETTES = {
@@ -1292,8 +1332,10 @@
         (typeof p === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/.test(p))
       );
 
-      const urlTier = new URLSearchParams(window.location.search).get('tier');
+      const _qs = new URLSearchParams(window.location.search);
+      const urlTier = _qs.get('tier');
       const activeTier = ['retail', 'photo', 'lab'].includes(urlTier) ? urlTier : 'retail';
+      const API_BASE = (_qs.get('api') || '').trim().replace(/\/+$/, '') || '.';
 
       const state = {
         catalog: FALLBACK_CATALOG,
@@ -1304,7 +1346,8 @@
         view: 'catalog',
         theme: 'dark',
         palette: 'gold',
-        ship: 'pickup',
+        ship: 'post',
+        shopLocation: 'https://maps.google.com/?q=Nazarabad,Alborz,Iran',
         cart: [], // [{ uid, id, qty, note, extraUnit }]
         appliedDiscount: null,
         customs: [], // [{ uid, t, q, n }]
@@ -1330,7 +1373,7 @@
       const el = {
         brandLogo: $('brandLogo'), brandTitle: $('brandTitle'), brandEn: $('brandEn'),
         brandSub: $('brandSub'), brandSlogan: $('brandSlogan'), brandStripDesc: $('brandStripDesc'),
-        bannerImgBtn: $('bannerImgBtn'), bannerImgEl: $('bannerImgEl'), announceBar: $('announceBar'), announceText: $('announceText'), wholesaleCard: $('wholesaleCard'), wholesaleCardText: $('wholesaleCardText'), openWholesaleBtn: $('openWholesaleBtn'), wholesaleModal: $('wholesaleModal'), wsCloseBtn: $('wsCloseBtn'), wsName: $('wsName'), wsPhone: $('wsPhone'), wsMsg: $('wsMsg'), wsErr: $('wsErr'), wsSubmitBtn: $('wsSubmitBtn'), promoStrip: $('promoStrip'), discCodeInput: $('discCodeInput'), applyDiscBtn: $('applyDiscBtn'), discStatus: $('discStatus'), firstOrderWrap: $('firstOrderWrap'), firstOrderCheck: $('firstOrderCheck'), freeShipStatus: $('freeShipStatus'),
+        bannerImgBtn: $('bannerImgBtn'), bannerImgEl: $('bannerImgEl'), announceBar: $('announceBar'), announceText: $('announceText'), wholesaleCard: $('wholesaleCard'), wholesaleCardText: $('wholesaleCardText'), openWholesaleBtn: $('openWholesaleBtn'), wholesaleModal: $('wholesaleModal'), wsCloseBtn: $('wsCloseBtn'), wsName: $('wsName'), wsPhone: $('wsPhone'), wsMsg: $('wsMsg'), wsErr: $('wsErr'), wsSubmitBtn: $('wsSubmitBtn'), promoStrip: $('promoStrip'), discCodeInput: $('discCodeInput'), applyDiscBtn: $('applyDiscBtn'), discStatus: $('discStatus'), freeShipStatus: $('freeShipStatus'), pickupWorkshopCard: $('pickupWorkshopCard'), pickupWorkshopAddr: $('pickupWorkshopAddr'), pickupWorkshopPhone: $('pickupWorkshopPhone'), pickupLocBtn: $('pickupLocBtn'), addrFieldWrap: $('addrFieldWrap'), postalFieldWrap: $('postalFieldWrap'),
         tierBadge: $('tierBadge'), themeBtn: $('themeBtn'),
         globalErr: $('globalErr'), globalErrText: $('globalErrText'),
         listSwitch: $('listSwitch'), tabA: $('tabA'), tabB: $('tabB'),
@@ -1346,7 +1389,7 @@
         checkoutHintBox: $('checkoutHintBox'), contactCard: $('contactCard'),
         contactPhoneLine: $('contactPhoneLine'), contactAddrLine: $('contactAddrLine'),
         byteWarn: $('byteWarn'), checkoutLabel: $('checkoutLabel'), checkoutAmount: $('checkoutAmount'),
-        ctaBtn: $('ctaBtn'), ctaText: $('ctaText'), cartBadge: $('cartBadge'),
+        ctaBtn: $('ctaBtn'), ctaText: $('ctaText'), cartBadge: $('cartBadge'), floatingCartBtn: $('floatingCartBtn'), fabLabel: $('fabLabel'), backToShopBtn: $('backToShopBtn'),
         frameSheet: $('frameSheet'), shImg: $('shImg'), shWidthBadge: $('shWidthBadge'),
         shCloseBtn: $('shCloseBtn'), shName: $('shName'), shCode: $('shCode'),
         shSizeGrid: $('shSizeGrid'), shStandBox: $('shStandBox'), shStandCheck: $('shStandCheck'), shStandTitle: $('shStandTitle'), shStandSub: $('shStandSub'), shPrintBox: $('shPrintBox'), shPrintCheck: $('shPrintCheck'),
@@ -1525,7 +1568,7 @@
           { key: '5', label: '۵ سانتی', sub: `${toFa(models.filter(m => getWidthDigit(m.width) === '5').length)} مدل` }
         ];
         const tabs = allTabs.filter(t => enabledW.includes(t.key));
-        if (chassisCount > 0) {
+        if (chassisCount > 0 && ui.showChassis !== false) {
           tabs.push({ key: 'shasi', label: 'تخته شاسی', sub: `${toFa(chassisCount)} سایز` });
         }
         if (tabs.length && !tabs.some(t => t.key === state.widthFilter)) {
@@ -1556,45 +1599,69 @@
         });
 
         const isShasiView = state.widthFilter === 'shasi';
-        el.framesGrid.classList.toggle('hidden', isShasiView);
-        el.shasiListWrap.classList.toggle('hidden', !isShasiView);
+        el.shasiListWrap.classList.add('hidden');
+        el.framesGrid.classList.remove('hidden');
         if (isShasiView) {
-          el.shasiListWrap.replaceChildren();
+          el.framesGrid.replaceChildren();
+          let shCount = 0;
           chassisCats.forEach(cat => {
             (cat.items || []).forEach(raw => {
               const prod = state.index.get(raw.id);
               if (!prod) return;
-              const row = document.createElement('div');
-              row.className = 'product-row';
-              const info = document.createElement('div');
-              info.className = 'product-info';
-              const catEl = document.createElement('div');
-              catEl.className = 'product-cat';
-              catEl.textContent = prod.catName;
-              const sizeEl = document.createElement('div');
-              sizeEl.className = 'product-size';
-              sizeEl.textContent = `سایز ${fmtSize(prod.size)}`;
-              const priceEl = document.createElement('div');
-              priceEl.className = 'product-price num';
-              priceEl.textContent = formatToman(prod.price);
-              info.append(catEl, sizeEl, priceEl);
+              shCount++;
+              const card = document.createElement('button');
+              card.type = 'button';
+              card.className = 'frame-card';
 
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'btn-add';
-              btn.appendChild(cloneIcon('tpl-plus'));
-              btn.appendChild(document.createTextNode('افزودن'));
-              btn.addEventListener('click', () => {
+              const thumb = document.createElement('div');
+              thumb.className = 'frame-thumb';
+              const art = document.createElement('div');
+              art.className = 'chassis-thumb-art';
+              const mock = document.createElement('div');
+              mock.className = 'chassis-board-mock';
+              const szLbl = document.createElement('div');
+              szLbl.className = 'chassis-board-size num';
+              szLbl.textContent = fmtSize(prod.size);
+              const subLbl = document.createElement('div');
+              subLbl.className = 'chassis-board-sub';
+              subLbl.textContent = 'MDF ۸ میل';
+              mock.append(szLbl, subLbl);
+              art.appendChild(mock);
+              thumb.appendChild(art);
+
+              const codeRow = document.createElement('div');
+              codeRow.className = 'frame-code-row';
+              const code = document.createElement('span');
+              code.className = 'frame-code num';
+              code.textContent = `سایز ${fmtSize(prod.size)}`;
+              const openHint = document.createElement('span');
+              openHint.className = 'frame-open-hint';
+              openHint.textContent = 'انتخاب و چاپ';
+              codeRow.append(code, openHint);
+
+              const name = document.createElement('div');
+              name.className = 'frame-name';
+              name.textContent = prod.catName;
+
+              const fp = document.createElement('div');
+              fp.className = 'frame-from-price num';
+              fp.textContent = formatToman(prod.price);
+
+              card.append(thumb, codeRow, name, fp);
+              card.addEventListener('click', () => {
                 haptic('light');
-                addToCartLine(prod.id, 1, '');
-                renderCart();
-                updateFooter();
-                showToast(`${prod.catName} ${fmtSize(prod.size)} اضافه شد`);
+                openChassisSheet(prod);
               });
-              row.append(info, btn);
-              el.shasiListWrap.appendChild(row);
+              el.framesGrid.appendChild(card);
             });
           });
+          if (!shCount) {
+            const empty = document.createElement('div');
+            empty.className = 'empty';
+            empty.style.gridColumn = '1 / -1';
+            empty.textContent = 'تخته شاسی فعالی ثبت نشده است.';
+            el.framesGrid.appendChild(empty);
+          }
           return;
         }
 
@@ -1660,6 +1727,41 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
       };
 
       // ===== Frame Detail Sheet =====
+      const makeChassisSvgDataUri = (sizeText) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#27241e"/><stop offset="100%" stop-color="#111115"/></linearGradient></defs><rect width="400" height="300" fill="url(#bg)"/><rect x="85" y="46" width="230" height="208" rx="12" fill="#1e1e24" stroke="#c8a165" stroke-width="5"/><text x="200" y="148" fill="#c8a165" font-size="34" font-family="Tahoma,sans-serif" font-weight="bold" text-anchor="middle">${sizeText}</text><text x="200" y="188" fill="#b7afa0" font-size="18" font-family="Tahoma,sans-serif" text-anchor="middle">تخته شاسی ۸ میل MDF</text></svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      };
+
+      const openChassisSheet = (prod) => {
+        const allShasi = [];
+        getChassisCategories().forEach(c => (c.items || []).forEach(it => { const p = state.index.get(it.id); if (p) allShasi.push(p); }));
+        state.sheet = {
+          open: true,
+          isChassis: true,
+          model: { name: prod.catName, code: fmtSize(prod.size), width: 'تخته شاسی ۸ میل MDF', image: makeChassisSvgDataUri(fmtSize(prod.size)) },
+          sizes: allShasi,
+          sizeItemId: prod.id,
+          includeStand: false,
+          standItemId: null,
+          includeGift: false,
+          includePrint: false,
+          printItemId: null,
+          photo: null,
+          orient: getOrientOpts()[0] || '',
+          mat: 'بدون پاسپارتو',
+          note: '',
+          qty: 1
+        };
+        el.shNoteInput.value = '';
+        el.shStandCheck.checked = false;
+        el.shGiftCheck.checked = false;
+        el.shPrintCheck.checked = false;
+        el.shPhotoInput.value = '';
+        renderFrameSheet();
+        el.frameSheet.classList.add('open');
+        document.body.classList.add('sheet-open');
+      };
+
       const openFrameSheet = (model) => {
         const wKey = getWidthDigit(model.width) || state.widthFilter;
         const sizes = getSizesForWidth(wKey);
@@ -1699,7 +1801,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const sh = state.sheet;
         if (!sh.model) return;
 
-        el.shImg.src = isSafeImg(sh.model.image) ? sh.model.image : DEFAULT_LOGO;
+        el.shImg.src = (sh.isChassis && sh.model.image && sh.model.image.startsWith('data:image/svg+xml')) ? sh.model.image : (isSafeImg(sh.model.image) ? sh.model.image : DEFAULT_LOGO);
         el.shWidthBadge.textContent = sh.model.width || '';
         el.shName.textContent = sh.model.name || '';
         el.shCode.textContent = sh.model.code || '';
@@ -1734,7 +1836,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         // 1b. Back Stand (پایه پشتی) Add-on — ONLY shown on sizes that have a back stand
         const selFrameForStand = sh.sizes.find(s => s.id === sh.sizeItemId) || null;
         const matchedStand = selFrameForStand ? getMatchingStandForSize(selFrameForStand.normSize) : null;
-        if (matchedStand) {
+        if (matchedStand && !sh.isChassis) {
           sh.standItemId = matchedStand.id;
           el.shStandBox.classList.remove('hidden');
           el.shStandCheck.checked = sh.includeStand;
@@ -1830,7 +1932,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
 
         const matPrice = Math.max(0, Number(ui.matPrice ?? 60000) || 0);
         const mOpts = getMatOpts();
-        el.shMatChips.classList.toggle('hidden', !mOpts.length);
+        el.shMatChips.classList.toggle('hidden', !mOpts.length || !!sh.isChassis);
         el.shMatChips.replaceChildren();
         mOpts.forEach(opt => {
           const isPaidMat = opt !== 'بدون پاسپارتو' && matPrice > 0;
@@ -1896,7 +1998,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const uiCfg = state.catalog.customerUi || {};
         const matCost = (sh.mat && sh.mat !== 'بدون پاسپارتو') ? Math.max(0, Number(uiCfg.matPrice ?? 60000) || 0) : 0;
         const giftCost = sh.includeGift ? Math.max(0, Number(uiCfg.giftWrapPrice ?? 45000) || 0) : 0;
-        const parts = [`فریم ${sh.model.name} (${sh.model.code})`, sh.orient];
+        const parts = [sh.isChassis ? `تخته شاسی ${fmtSize(selFrame.size)}` : `فریم ${sh.model.name} (${sh.model.code})`, sh.orient];
         if (sh.mat !== 'بدون پاسپارتو') parts.push(sh.mat);
         if (sh.includeGift && giftCost > 0) parts.push('بسته‌بندی کادویی');
         if (sh.note.trim()) parts.push(sh.note.trim());
@@ -2168,6 +2270,16 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
           b.addEventListener('click', () => { haptic('light'); state.ship = s.key; renderShips(); });
           el.shipOptions.appendChild(b);
         });
+        const isPickup = state.ship === 'pickup';
+        if (el.pickupWorkshopCard) el.pickupWorkshopCard.classList.toggle('hidden', !isPickup);
+        if (el.addrFieldWrap) el.addrFieldWrap.classList.toggle('hidden', isPickup);
+        if (el.postalFieldWrap) el.postalFieldWrap.classList.toggle('hidden', isPickup);
+        if (el.pickupWorkshopAddr) {
+          el.pickupWorkshopAddr.textContent = `📍 آدرس کارگاه: ${state.catalog.brandAddress || 'استان البرز، شهرستان نظرآباد'}`;
+        }
+        if (el.pickupWorkshopPhone) {
+          el.pickupWorkshopPhone.textContent = state.catalog.brandPhone ? `📞 تلفن هماهنگی: ${toFa(state.catalog.brandPhone)}` : '';
+        }
         const cur = SHIPS.find(s => s.key === state.ship);
         const need = !!(cur && cur.needAddr);
         el.addrLabel.textContent = need ? 'آدرس کامل تحویل * (الزامی)' : 'آدرس تحویل (اختیاری)';
@@ -2205,7 +2317,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const photoCount = state.cart.filter(x => x.photo && x.qty > 0).length + state.customs.filter(c => c.photo && c.t.trim()).length;
         if (photoCount > 0) payload.photos = photoCount;
         const tPay = calcOrderTotals();
-        if (tPay.isFirst) payload.firstOrder = true;
+        
         if (state.appliedDiscount && tPay.codeDisc > 0) payload.discCode = state.appliedDiscount.code;
         if (tPay.totalDisc > 0) payload.discAmt = tPay.totalDisc;
         if (tPay.freeShip) payload.freeShip = true;
@@ -2247,20 +2359,16 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const validCustoms = state.customs.filter(c => c.t.trim());
         const totalUnits = units + validCustoms.reduce((a, c) => a + c.q, 0);
         const pr = getPromoConfig();
-        const isFirst = !!(pr.firstOn && el.firstOrderCheck && el.firstOrderCheck.checked);
-        const firstDisc = (isFirst && sum > 0) ? Math.round(sum * pr.firstPct / 100) : 0;
         let codeDisc = 0;
         if (state.appliedDiscount && sum > 0) {
-          if (!(state.appliedDiscount.firstOrderOnly && !isFirst)) {
-            codeDisc = state.appliedDiscount.type === 'pct'
-              ? Math.round(sum * state.appliedDiscount.value / 100)
-              : Math.min(sum, state.appliedDiscount.value);
-          }
+          codeDisc = state.appliedDiscount.type === 'pct'
+            ? Math.round(sum * state.appliedDiscount.value / 100)
+            : Math.min(sum, state.appliedDiscount.value);
         }
-        const totalDisc = Math.min(sum, firstDisc + codeDisc);
+        const totalDisc = Math.min(sum, codeDisc);
         const finalSum = Math.max(0, sum - totalDisc);
         const freeShip = !!(pr.freeShipOn && pr.freeShipMin > 0 && finalSum >= pr.freeShipMin);
-        return { sum, totalUnits, validCustoms, firstDisc, codeDisc, totalDisc, finalSum, freeShip, pr, isFirst };
+        return { sum, totalUnits, validCustoms, firstDisc: 0, codeDisc, totalDisc, finalSum, freeShip, pr, isFirst: false };
       };
 
       const updateFooter = () => {
@@ -2268,7 +2376,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const { sum, totalUnits, validCustoms, totalDisc, finalSum, freeShip, pr } = t;
         el.cartBadge.classList.toggle('hidden', totalUnits === 0);
         el.cartBadge.textContent = toFa(totalUnits);
-        if (el.firstOrderWrap) el.firstOrderWrap.classList.toggle('hidden', !pr.firstOn);
+        
         if (el.freeShipStatus) {
           if (pr.freeShipOn && pr.freeShipMin > 0 && sum > 0) {
             el.freeShipStatus.classList.remove('hidden');
@@ -2287,17 +2395,18 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
           el.checkoutAmount.textContent = sum > 0 ? (totalDisc > 0 ? `${formatToman(finalSum)} (با تخفیف)${shipTag}` : `${formatToman(finalSum)}${shipTag}`) : 'نیاز به قیمت‌گذاری';
         }
 
-        el.ctaText.textContent = state.view === 'catalog'
-          ? (totalUnits > 0 ? 'ادامه و سبد سفارش' : 'مشاهده سبد')
-          : state.view === 'cart' ? 'تکمیل مشخصات و ارسال' : 'ثبت نهایی سفارش';
+        if (el.fabLabel) el.fabLabel.textContent = totalUnits > 0 && sum > 0 ? formatToman(finalSum) : 'سبد خرید';
+        el.ctaText.textContent = state.zarinpalActive ? 'پرداخت آنلاین (زرین‌پال)' : 'ثبت نهایی سفارش';
         checkBytes();
       };
 
       const switchView = (v) => {
-        state.view = v;
+        const target = v === 'catalog' ? 'catalog' : 'cart';
+        state.view = target;
         showErr('');
-        ['catalog', 'cart', 'checkout'].forEach(k => $(`view-${k}`).classList.toggle('active', k === v));
-        document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+        $('view-catalog').classList.toggle('active', target === 'catalog');
+        $('view-cart').classList.toggle('active', target === 'cart');
+        if (el.floatingCartBtn) el.floatingCartBtn.classList.toggle('hidden', target !== 'catalog');
         updateFooter();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
@@ -2332,46 +2441,53 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
           showErr('حجم سفارش از سقف ۴۰۹۶ بایت تلگرام بیشتر است.');
           return;
         }
+        const collectPhotoFiles = () => {
+          const files = [];
+          state.cart.forEach(x => { if (x.photo && x.photo.file && x.qty > 0) files.push(x.photo.file); });
+          state.customs.forEach(c => { if (c.photo && c.photo.file && c.t.trim()) files.push(c.photo.file); });
+          return files;
+        };
         const sendViaApi = async () => {
           const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-          const res = await fetch('./api/order', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...payload, tg_user: initUser })
-          });
+          const fullPayload = { ...payload, tg_user: initUser };
+          const photoFiles = collectPhotoFiles();
+          let res;
+          if (photoFiles.length > 0) {
+            const fd = new FormData();
+            fd.append('payload', JSON.stringify(fullPayload));
+            photoFiles.forEach((f, i) => fd.append(`photo_${i + 1}`, f, f.name || `photo_${i + 1}.jpg`));
+            res = await fetch(`${API_BASE}/api/order`, { method: 'POST', body: fd });
+          } else {
+            res = await fetch(`${API_BASE}/api/order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(fullPayload)
+            });
+          }
           if (!res.ok) throw new Error('api_fail');
           const j = await res.json();
           showToast(j.message || 'سفارش شما با موفقیت ثبت شد!');
           state.cart = []; state.customs = [];
           renderCart(); renderCustoms(); updateFooter();
           el.ctaBtn.disabled = false;
+          if (j.pay_url) {
+            if (tg && typeof tg.openLink === 'function') tg.openLink(j.pay_url);
+            else window.location.href = j.pay_url;
+            return;
+          }
           if (tg && typeof tg.close === 'function') setTimeout(() => tg.close(), 1200);
         };
         el.ctaBtn.disabled = true;
         haptic('success');
-        const hasInlineContext = !!(tg && tg.initData && tg.initData.length > 0);
-        if (hasInlineContext) {
-          sendViaApi().catch(() => {
-            try { tg.sendData(raw); }
-            catch (_) {
-              el.ctaBtn.disabled = false;
-              showErr('خطا در ارسال سفارش؛ لطفاً مجدد تلاش کنید.');
+        fetch(`${API_BASE}/health`, { cache: 'no-store' })
+          .then(r => { if (!r.ok) throw new Error('no_api'); return sendViaApi(); })
+          .catch(() => {
+            if (tg && typeof tg.sendData === 'function') {
+              try { tg.sendData(raw); return; } catch (_) {}
             }
-          });
-        } else if (tg && typeof tg.sendData === 'function') {
-          try { tg.sendData(raw); }
-          catch (_) {
-            sendViaApi().catch(() => {
-              el.ctaBtn.disabled = false;
-              showErr('امکان ارسال داده در این حالت وجود ندارد؛ مینی‌اپ را از بات باز کنید.');
-            });
-          }
-        } else {
-          sendViaApi().catch(() => {
             el.ctaBtn.disabled = false;
-            showErr('برای ثبت سفارش، این صفحه باید از بات تلگرام یادورا یا سرور فعال باز شود.');
+            showErr('برای ثبت سفارش، روی دکمه «پنل سفارشات یادورا» در پایین چت ربات بزنید.');
           });
-        }
       };
 
       // Events
@@ -2413,6 +2529,7 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         const ui = state.catalog.customerUi || {};
         if (ui.bannerLink) { haptic('light'); openExternalLink(ui.bannerLink); }
       });
+      if (el.pickupLocBtn) el.pickupLocBtn.addEventListener('click', () => { haptic('light'); openExternalLink(state.shopLocation || 'https://maps.google.com/?q=Nazarabad,Alborz,Iran'); });
       el.announceBar.addEventListener('click', () => {
         const ui = state.catalog.customerUi || {};
         if (ui.bannerLink) { haptic('light'); openExternalLink(ui.bannerLink); }
@@ -2439,61 +2556,85 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         if (phone.replace(/\D/g, '').length < 8) { el.wsErr.textContent = 'لطفاً شماره تماس معتبر وارد کنید.'; haptic('error'); return; }
         if (message.length < 3) { el.wsErr.textContent = 'لطفاً پیام خود را جهت مشاوره رایگان بنویسید.'; haptic('error'); return; }
         const wsPayload = { action: 'wholesale_inquiry', name: name.slice(0, 80), phone: phone.slice(0, 20), message: message.slice(0, 400) };
-        const sendWsApi = async () => {
-          const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-          const res = await fetch('./api/order', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...wsPayload, tg_user: initUser })
-          });
-          if (!res.ok) throw new Error('ws_fail');
-          showToast('درخواست مشاوره عمده ثبت شد!');
-          closeWholesaleModal();
-        };
         haptic('success');
-        if (tg && tg.initData && tg.initData.length > 0) {
-          sendWsApi().catch(() => { try { tg.sendData(JSON.stringify(wsPayload)); } catch (_) { el.wsErr.textContent = 'خطا در ارسال درخواست.'; } });
-        } else if (tg && typeof tg.sendData === 'function') {
-          try { tg.sendData(JSON.stringify(wsPayload)); } catch (_) { sendWsApi().catch(() => { el.wsErr.textContent = 'خطا در ارسال درخواست.'; }); }
-        } else {
-          sendWsApi().catch(() => { el.wsErr.textContent = 'برای ارسال درخواست، صفحه را از بات تلگرام باز کنید.'; });
-        }
+        fetch(`${API_BASE}/health`, { cache: 'no-store' })
+          .then(r => {
+            if (!r.ok) throw new Error('no_api');
+            const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+            return fetch(`${API_BASE}/api/order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...wsPayload, tg_user: initUser })
+            });
+          })
+          .then(r => { if (!r.ok) throw new Error('ws_fail'); showToast('درخواست مشاوره عمده ثبت شد!'); closeWholesaleModal(); })
+          .catch(() => {
+            if (tg && typeof tg.sendData === 'function') {
+              try { tg.sendData(JSON.stringify(wsPayload)); return; } catch (_) {}
+            }
+            el.wsErr.textContent = 'برای ارسال درخواست، روی دکمه «پنل سفارشات یادورا» بزنید.';
+          });
       });
 
-      el.firstOrderCheck.addEventListener('change', () => { haptic('light'); updateFooter(); });
-      el.applyDiscBtn.addEventListener('click', () => {
+      el.applyDiscBtn.addEventListener('click', async () => {
         const rawCode = el.discCodeInput.value.trim().toUpperCase();
-        const codes = (state.catalog.customerUi && Array.isArray(state.catalog.customerUi.discountCodes))
-          ? state.catalog.customerUi.discountCodes : [];
         if (!rawCode) {
           state.appliedDiscount = null;
+          state.promoCode = '';
           el.discStatus.classList.add('hidden');
           updateFooter();
           return;
         }
-        state.appliedDiscount = null;
-        state.promoCode = rawCode;
-        el.discStatus.className = 'disc-status ok';
-        el.discStatus.textContent = 'کد هنگام ثبت سفارش بررسی و روی پیش‌فاکتور اعمال می‌شود.';
-        el.discStatus.classList.remove('hidden');
-        return;
-        const found = codes.find(c => c.active !== false && String(c.code || '').trim().toUpperCase() === rawCode);
-        if (!found) {
-          state.appliedDiscount = null;
-          el.discStatus.className = 'disc-status err';
-          el.discStatus.textContent = 'کد تخفیف معتبر نیست یا منقضی شده است.';
-          el.discStatus.classList.remove('hidden');
-          haptic('error');
-        } else {
-          state.appliedDiscount = { code: found.code, type: found.type === 'fixed' ? 'fixed' : 'pct', value: Number(found.value) || 0, firstOrderOnly: !!found.firstOrderOnly };
-          el.discStatus.className = 'disc-status ok';
-          el.discStatus.textContent = found.type === 'fixed'
-            ? `کد تخفیف ${found.code} (${formatToman(found.value)}) اعمال شد.`
-            : `کد تخفیف ${found.code} (${toFa(found.value)}٪) اعمال شد.`;
-          el.discStatus.classList.remove('hidden');
-          haptic('success');
+        const tCur = calcOrderTotals();
+        const initUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : {};
+        const phone = toEn(el.buyerPhone.value || '').trim();
+        el.applyDiscBtn.disabled = true;
+        try {
+          const res = await fetch(`${API_BASE}/api/validate-discount`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: rawCode, user_id: initUser.id || 0, phone, subtotal: tCur.sum })
+          });
+          if (!res.ok) throw new Error('net');
+          const data = await res.json();
+          if (data.ok) {
+            state.appliedDiscount = { code: data.code, type: data.type, value: Number(data.value) || 0 };
+            state.promoCode = data.code;
+            el.discStatus.className = 'disc-status ok';
+            el.discStatus.textContent = `✅ ${data.message}`;
+            el.discStatus.classList.remove('hidden');
+            haptic('success');
+          } else {
+            state.appliedDiscount = null;
+            state.promoCode = '';
+            el.discStatus.className = 'disc-status err';
+            el.discStatus.textContent = `❌ ${data.message || 'کد تخفیف معتبر نیست.'}`;
+            el.discStatus.classList.remove('hidden');
+            haptic('error');
+          }
+        } catch (_) {
+          const codes = (state.catalog.customerUi && Array.isArray(state.catalog.customerUi.discountCodes))
+            ? state.catalog.customerUi.discountCodes : [];
+          const found = codes.find(c => c.active !== false && String(c.code || '').trim().toUpperCase() === rawCode);
+          if (!found) {
+            state.appliedDiscount = null;
+            state.promoCode = '';
+            el.discStatus.className = 'disc-status err';
+            el.discStatus.textContent = '❌ کد تخفیف معتبر نیست.';
+            el.discStatus.classList.remove('hidden');
+            haptic('error');
+          } else {
+            state.appliedDiscount = { code: found.code, type: found.type === 'fixed' ? 'fixed' : 'pct', value: Number(found.value) || 0 };
+            state.promoCode = found.code;
+            el.discStatus.className = 'disc-status ok';
+            el.discStatus.textContent = `✅ کد ${found.code} ثبت شد (بررسی نهایی هنگام ثبت سفارش انجام می‌شود).`;
+            el.discStatus.classList.remove('hidden');
+            haptic('success');
+          }
+        } finally {
+          el.applyDiscBtn.disabled = false;
+          updateFooter();
         }
-        updateFooter();
       });
       el.shPrintCheck.addEventListener('change', () => {
         haptic('light');
@@ -2519,7 +2660,8 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
             sizeBytes: file.size || 0,
             width: probe.naturalWidth || 0,
             height: probe.naturalHeight || 0,
-            previewUrl
+            previewUrl,
+            file: file
           };
           haptic('success');
           renderFrameSheet();
@@ -2543,16 +2685,9 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
       });
       el.shPhotoInput.addEventListener('change', handlePhotoSelected);
 
-      el.ctaBtn.addEventListener('click', () => {
-        haptic('light');
-        if (state.view === 'catalog') switchView('cart');
-        else if (state.view === 'cart') switchView('checkout');
-        else submitOrder();
-      });
-
-      document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
-        haptic('light'); switchView(b.dataset.view);
-      }));
+      el.ctaBtn.addEventListener('click', () => { haptic('light'); submitOrder(); });
+      if (el.floatingCartBtn) el.floatingCartBtn.addEventListener('click', () => { haptic('light'); switchView('cart'); });
+      if (el.backToShopBtn) el.backToShopBtn.addEventListener('click', () => { haptic('light'); switchView('catalog'); });
 
       el.addCustomBtn.addEventListener('click', () => {
         if (state.customs.length >= 12) { showErr('حداکثر ۱۲ مورد اختصاصی می‌توانید ثبت کنید.'); return; }
@@ -2600,6 +2735,9 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         el.announceText.textContent = annOn ? String(ui.announcementText).trim() : '';
         el.wholesaleCard.classList.toggle('hidden', ui.wholesaleBoxOn === false);
         if (ui.wholesaleBoxText) el.wholesaleCardText.textContent = ui.wholesaleBoxText;
+        if (ui.wholesaleBtnText) el.openWholesaleBtn.textContent = ui.wholesaleBtnText;
+        if (ui.shopLocation) state.shopLocation = ui.shopLocation;
+        if (ui.defaultShip) state.ship = ui.defaultShip;
         const prCfg = getPromoConfig();
         const promoParts = [];
         if (prCfg.firstOn && prCfg.firstPct > 0) promoParts.push(`${toFa(prCfg.firstPct)}٪ تخفیف اولین خرید`);
@@ -2655,6 +2793,17 @@ if (m.soldOut) { card.disabled = true; card.style.opacity = '.5'; openHint.textC
         } catch (_) {
           hydrate(FALLBACK_CATALOG);
         }
+        try {
+          const cfgRes = await fetch(`${API_BASE}/api/config`, { cache: 'no-store' });
+          if (cfgRes.ok) {
+            const c = await cfgRes.json();
+            if (c.shop_address) state.catalog.brandAddress = c.shop_address;
+            if (c.shop_phone) state.catalog.brandPhone = c.shop_phone;
+            if (c.shop_location) state.shopLocation = c.shop_location;
+            if (typeof c.zarinpal_active === 'boolean') state.zarinpalActive = c.zarinpal_active;
+            renderShips(); updateFooter();
+          }
+        } catch (_) {}
       })();
     })();
   </script>
