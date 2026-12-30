@@ -1,6 +1,6 @@
 {
   "version": 12,
-  "updatedAt": "۱۴۰۵/۱۰/۰۷",
+  "updatedAt": "۱۴۰۵/۱۰/۰۹",
   "brandTitle": "یادورا",
   "brandEn": "YADORA",
   "brandSlogan": "هر خاطره، یک یادگار",
@@ -13,11 +13,86 @@
   "tierNames": {
     "lab": "تعرفه عمده",
     "photo": "تعرفه همکار",
-    "retail": "تعرفه تکی"
+    "retail": "لیست فروش"
   },
   "listNames": {
     "A": "انواع قاب و شاسی",
     "B": "چاپ عکس"
+  },
+  "customerUi": {
+    "announcementOn": true,
+    "announcementText": "سلام خوش قلب ، مرسی از اعتمادت",
+    "bannerImage": "frames/banner.jpg",
+    "pendingBannerDataUri": "",
+    "bannerLink": "YADORA10",
+    "matPrice": 60000,
+    "giftWrapPrice": 45000,
+    "wholesaleBoxOn": true,
+    "wholesaleBoxText": "برای همکاری عمده مشخصات خودتون رو برای ما بفرستید",
+    "wholesaleBtnText": "درخواست همکاری عمده و مشاوره رایگان",
+    "wholesaleModalTitle": "همکاری عمده و مشاوره رایگان",
+    "shopLocation": "",
+    "defaultShip": "post",
+    "showChassis": true,
+    "promoRules": {
+      "firstOrderDiscountOn": true,
+      "firstOrderDiscountPct": 10,
+      "freeShippingOn": true,
+      "freeShippingMinAmount": 4000000,
+      "freeShippingText": "ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"
+    },
+    "promoRulesText": "",
+    "discountCodes": [],
+    "brandStripDesc": "گالری یادورا",
+    "checkoutHint": "زمان آماده سازی 2 الی 3 روز کاری می باشد",
+    "showListA": true,
+    "showListB": true,
+    "showFrameModels": true,
+    "allowCustomOrders": true,
+    "customOrderTitle": "سفارش با سایز یا مدل اختصاصی",
+    "customOrderSub": "قیمت‌گذاری توسط یادورا",
+    "showContactCard": true,
+    "enabledShips": [
+      "pickup",
+      "post"
+    ],
+    "defaultWidth": "2",
+    "enabledWidths": [
+      "2",
+      "3",
+      "5"
+    ],
+    "allowStandOption": true,
+    "standLabel": "پایه پشتی (رومیزی) اضافه شود",
+    "allowMatchingPrint": true,
+    "matchingPrintLabel": "چاپ عکس هم‌سایز قاب هم اضافه شود",
+    "allowPhotoUpload": true,
+    "requirePhotoUpload": true,
+    "photoUploadHint": "عکس انتخابی شما با کیفیت اصلی و بدون فشرده‌سازی هم‌زمان با ثبت سفارش برای چاپ ارسال می‌شود.",
+    "allowCustomDesign": true,
+    "customDesignLabel": "سفارش طراحی اختصاصی (ادیت، کلاژ یا طرح دلخواه)",
+    "customDesignSub": "۱ عکس نمونه طراحی + چند عکس خام با کیفیت اصلی آپلود کنید",
+    "customDesignPrice": 0,
+    "maxRawDesignPhotos": 10,
+    "orientOptions": [
+      "عمودی",
+      "افقی"
+    ],
+    "matOptions": [
+      "بدون پاسپارتو",
+      "پاسپارتو سفید",
+      "پاسپارتو مشکی"
+    ],
+    "allowGiftWrap": true,
+    "giftWrapLabel": "بسته‌بندی کادویی اضافه شود",
+    "showNoteInput": true,
+    "notePlaceholder": "توضیح دلخواه",
+    "showPostalCode": true,
+    "orderNotePlaceholder": "زمان تحویل یا نکته تکمیلی",
+    "printSearchPlaceholder": "جستجوی سایز یا نوع چاپ (مثلاً ۲۰×۳۰ یا سیلک)",
+    "sheetAddBtnText": "افزودن به سبد",
+    "fabLabel": "سبد خرید",
+    "ctaButtonText": "ثبت نهایی سفارش"
   },
   "frameModels": [
     {
@@ -26,7 +101,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#b89050",
       "image": "frames/y501.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-502",
@@ -34,7 +110,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#c0c5ce",
       "image": "frames/y502.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-503",
@@ -42,7 +119,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#d4af37",
       "image": "frames/y503.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-504",
@@ -50,7 +128,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#1c1c1e",
       "image": "frames/y504.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-505",
@@ -58,7 +137,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#5c3a21",
       "image": "frames/y505.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-506",
@@ -66,7 +146,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#8e9299",
       "image": "frames/y506.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-507",
@@ -74,7 +155,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#141416",
       "image": "frames/y507.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-508",
@@ -82,7 +164,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#f5f3ee",
       "image": "frames/y508.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-509",
@@ -90,7 +173,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#3a2d1d",
       "image": "frames/y509.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-510",
@@ -98,7 +182,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#dcdde1",
       "image": "frames/y510.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-511",
@@ -106,7 +191,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#7a5c28",
       "image": "frames/y511.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-512",
@@ -114,7 +200,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#e3d6b8",
       "image": "frames/y512.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-513",
@@ -122,7 +209,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#3b2314",
       "image": "frames/y513.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-514",
@@ -130,7 +218,8 @@
       "width": "پروفیل ۵ سانتی",
       "swatch": "#eae8e3",
       "image": "frames/y514.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-301",
@@ -138,7 +227,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#f4f4f2",
       "image": "frames/y301.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-302",
@@ -146,7 +236,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#4a3820",
       "image": "frames/y302.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-303",
@@ -154,7 +245,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#1e1e20",
       "image": "frames/y303.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-304",
@@ -162,7 +254,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#7b4b2a",
       "image": "frames/y304.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-305",
@@ -170,7 +263,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#c5c7c9",
       "image": "frames/y305.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-306",
@@ -178,7 +272,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#4a2e1d",
       "image": "frames/y306.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-307",
@@ -186,7 +281,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#52301a",
       "image": "frames/y307.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-308",
@@ -194,7 +290,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#c89f72",
       "image": "frames/y308.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-309",
@@ -202,7 +299,8 @@
       "width": "پروفیل ۳ سانتی",
       "swatch": "#332218",
       "image": "frames/y309.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-201",
@@ -210,7 +308,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#4d3a1e",
       "image": "frames/y201.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-202",
@@ -218,7 +317,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#f7f7f5",
       "image": "frames/y202.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-203",
@@ -226,7 +326,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#b59449",
       "image": "frames/y203.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-204",
@@ -234,7 +335,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#5c3d2e",
       "image": "frames/y204.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-205",
@@ -242,7 +344,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#222326",
       "image": "frames/y205.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-206",
@@ -250,7 +353,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#ffffff",
       "image": "frames/y206.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-207",
@@ -258,7 +362,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#151517",
       "image": "frames/y207.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-208",
@@ -266,7 +371,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#3a2820",
       "image": "frames/y208.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-209",
@@ -274,7 +380,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#6b4226",
       "image": "frames/y209.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-210",
@@ -282,7 +389,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#e8a5a8",
       "image": "frames/y210.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-211",
@@ -290,7 +398,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#b8d4cf",
       "image": "frames/y211.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     },
     {
       "code": "Y-212",
@@ -298,7 +407,8 @@
       "width": "پروفیل ۲ سانتی",
       "swatch": "#8a7038",
       "image": "frames/y212.jpg",
-      "active": true
+      "active": true,
+      "soldOut": false
     }
   ],
   "categoriesA": [
@@ -310,7 +420,7 @@
           "id": "f_0_0",
           "size": "9*13",
           "prices": {
-            "retail": 229000,
+            "retail": 228000,
             "photo": 154000,
             "lab": 143000
           }
@@ -320,7 +430,7 @@
           "size": "10*15",
           "prices": {
             "retail": 262000,
-            "photo": 177000,
+            "photo": 178000,
             "lab": 164000
           }
         },
@@ -328,7 +438,7 @@
           "id": "f_0_2",
           "size": "13*18",
           "prices": {
-            "retail": 298000,
+            "retail": 297000,
             "photo": 201000,
             "lab": 186000
           }
@@ -338,7 +448,7 @@
           "size": "15*20",
           "prices": {
             "retail": 339000,
-            "photo": 229000,
+            "photo": 230000,
             "lab": 212000
           }
         },
@@ -346,7 +456,7 @@
           "id": "f_0_4",
           "size": "20*20",
           "prices": {
-            "retail": 344000,
+            "retail": 343000,
             "photo": 232000,
             "lab": 215000
           }
@@ -373,7 +483,7 @@
           "id": "f_0_7",
           "size": "24*30",
           "prices": {
-            "retail": 381000,
+            "retail": 380000,
             "photo": 257000,
             "lab": 238000
           }
@@ -391,7 +501,7 @@
           "id": "f_0_9",
           "size": "30*30",
           "prices": {
-            "retail": 421000,
+            "retail": 420000,
             "photo": 284000,
             "lab": 263000
           }
@@ -400,8 +510,8 @@
           "id": "f_0_10",
           "size": "30*40",
           "prices": {
-            "retail": 544000,
-            "photo": 367000,
+            "retail": 543000,
+            "photo": 368000,
             "lab": 340000
           }
         },
@@ -409,7 +519,7 @@
           "id": "f_0_11",
           "size": "30*45",
           "prices": {
-            "retail": 611000,
+            "retail": 610000,
             "photo": 413000,
             "lab": 382000
           }
@@ -418,8 +528,8 @@
           "id": "f_0_12",
           "size": "35*50",
           "prices": {
-            "retail": 656000,
-            "photo": 443000,
+            "retail": 655000,
+            "photo": 444000,
             "lab": 410000
           }
         },
@@ -428,7 +538,7 @@
           "size": "30*60",
           "prices": {
             "retail": 755000,
-            "photo": 510000,
+            "photo": 511000,
             "lab": 472000
           }
         },
@@ -437,7 +547,7 @@
           "size": "40*50",
           "prices": {
             "retail": 755000,
-            "photo": 510000,
+            "photo": 511000,
             "lab": 472000
           }
         },
@@ -445,8 +555,8 @@
           "id": "f_0_15",
           "size": "40*60",
           "prices": {
-            "retail": 829000,
-            "photo": 559000,
+            "retail": 828000,
+            "photo": 560000,
             "lab": 518000
           }
         },
@@ -454,8 +564,8 @@
           "id": "f_0_16",
           "size": "50*60",
           "prices": {
-            "retail": 1002000,
-            "photo": 676000,
+            "retail": 1000000,
+            "photo": 677000,
             "lab": 626000
           }
         },
@@ -463,8 +573,8 @@
           "id": "f_0_17",
           "size": "50*70",
           "prices": {
-            "retail": 1114000,
-            "photo": 752000,
+            "retail": 1112000,
+            "photo": 753000,
             "lab": 696000
           }
         },
@@ -472,8 +582,8 @@
           "id": "f_0_18",
           "size": "60*90",
           "prices": {
-            "retail": 1355000,
-            "photo": 915000,
+            "retail": 1354000,
+            "photo": 917000,
             "lab": 847000
           }
         },
@@ -481,8 +591,8 @@
           "id": "f_0_19",
           "size": "100*70",
           "prices": {
-            "retail": 1651000,
-            "photo": 1115000,
+            "retail": 1650000,
+            "photo": 1117000,
             "lab": 1032000
           }
         }
@@ -496,7 +606,7 @@
           "id": "f_1_0",
           "size": "10*15",
           "prices": {
-            "retail": 298000,
+            "retail": 297000,
             "photo": 201000,
             "lab": 186000
           }
@@ -524,7 +634,7 @@
           "size": "20*25",
           "prices": {
             "retail": 408000,
-            "photo": 275000,
+            "photo": 276000,
             "lab": 255000
           }
         },
@@ -533,7 +643,7 @@
           "size": "20*30",
           "prices": {
             "retail": 443000,
-            "photo": 299000,
+            "photo": 300000,
             "lab": 277000
           }
         },
@@ -550,7 +660,7 @@
           "id": "f_1_6",
           "size": "25*35",
           "prices": {
-            "retail": 496000,
+            "retail": 495000,
             "photo": 335000,
             "lab": 310000
           }
@@ -559,7 +669,7 @@
           "id": "f_1_7",
           "size": "30*30",
           "prices": {
-            "retail": 533000,
+            "retail": 532000,
             "photo": 360000,
             "lab": 333000
           }
@@ -568,7 +678,7 @@
           "id": "f_1_8",
           "size": "30*40",
           "prices": {
-            "retail": 619000,
+            "retail": 618000,
             "photo": 418000,
             "lab": 387000
           }
@@ -577,8 +687,8 @@
           "id": "f_1_9",
           "size": "30*45",
           "prices": {
-            "retail": 658000,
-            "photo": 444000,
+            "retail": 657000,
+            "photo": 445000,
             "lab": 411000
           }
         },
@@ -586,7 +696,7 @@
           "id": "f_1_10",
           "size": "35*50",
           "prices": {
-            "retail": 811000,
+            "retail": 810000,
             "photo": 548000,
             "lab": 507000
           }
@@ -595,8 +705,8 @@
           "id": "f_1_11",
           "size": "30*60",
           "prices": {
-            "retail": 840000,
-            "photo": 567000,
+            "retail": 839000,
+            "photo": 568000,
             "lab": 525000
           }
         },
@@ -604,8 +714,8 @@
           "id": "f_1_12",
           "size": "40*50",
           "prices": {
-            "retail": 840000,
-            "photo": 567000,
+            "retail": 839000,
+            "photo": 568000,
             "lab": 525000
           }
         },
@@ -613,8 +723,8 @@
           "id": "f_1_13",
           "size": "40*60",
           "prices": {
-            "retail": 946000,
-            "photo": 638000,
+            "retail": 945000,
+            "photo": 640000,
             "lab": 591000
           }
         },
@@ -622,8 +732,8 @@
           "id": "f_1_14",
           "size": "50*60",
           "prices": {
-            "retail": 1125000,
-            "photo": 759000,
+            "retail": 1123000,
+            "photo": 760000,
             "lab": 703000
           }
         },
@@ -631,8 +741,8 @@
           "id": "f_1_15",
           "size": "50*70",
           "prices": {
-            "retail": 1253000,
-            "photo": 846000,
+            "retail": 1252000,
+            "photo": 847000,
             "lab": 783000
           }
         },
@@ -640,8 +750,8 @@
           "id": "f_1_16",
           "size": "60*90",
           "prices": {
-            "retail": 1634000,
-            "photo": 1103000,
+            "retail": 1632000,
+            "photo": 1105000,
             "lab": 1021000
           }
         },
@@ -649,8 +759,8 @@
           "id": "f_1_17",
           "size": "100*70",
           "prices": {
-            "retail": 2099000,
-            "photo": 1417000,
+            "retail": 2097000,
+            "photo": 1420000,
             "lab": 1312000
           }
         }
@@ -664,7 +774,7 @@
           "id": "f_2_0",
           "size": "20*25",
           "prices": {
-            "retail": 619000,
+            "retail": 618000,
             "photo": 418000,
             "lab": 387000
           }
@@ -673,8 +783,8 @@
           "id": "f_2_1",
           "size": "20*30",
           "prices": {
-            "retail": 650000,
-            "photo": 438000,
+            "retail": 649000,
+            "photo": 440000,
             "lab": 406000
           }
         },
@@ -682,8 +792,8 @@
           "id": "f_2_2",
           "size": "24*30",
           "prices": {
-            "retail": 725000,
-            "photo": 489000,
+            "retail": 724000,
+            "photo": 490000,
             "lab": 453000
           }
         },
@@ -692,7 +802,7 @@
           "size": "25*35",
           "prices": {
             "retail": 742000,
-            "photo": 501000,
+            "photo": 502000,
             "lab": 464000
           }
         },
@@ -700,8 +810,8 @@
           "id": "f_2_4",
           "size": "30*30",
           "prices": {
-            "retail": 829000,
-            "photo": 559000,
+            "retail": 828000,
+            "photo": 560000,
             "lab": 518000
           }
         },
@@ -709,8 +819,8 @@
           "id": "f_2_5",
           "size": "30*40",
           "prices": {
-            "retail": 896000,
-            "photo": 605000,
+            "retail": 895000,
+            "photo": 606000,
             "lab": 560000
           }
         },
@@ -718,8 +828,8 @@
           "id": "f_2_6",
           "size": "30*42",
           "prices": {
-            "retail": 934000,
-            "photo": 631000,
+            "retail": 933000,
+            "photo": 632000,
             "lab": 584000
           }
         },
@@ -727,8 +837,8 @@
           "id": "f_2_7",
           "size": "30*45",
           "prices": {
-            "retail": 954000,
-            "photo": 644000,
+            "retail": 953000,
+            "photo": 645000,
             "lab": 596000
           }
         },
@@ -736,8 +846,8 @@
           "id": "f_2_8",
           "size": "35*50",
           "prices": {
-            "retail": 1125000,
-            "photo": 759000,
+            "retail": 1123000,
+            "photo": 760000,
             "lab": 703000
           }
         },
@@ -745,8 +855,8 @@
           "id": "f_2_9",
           "size": "30*60",
           "prices": {
-            "retail": 1165000,
-            "photo": 786000,
+            "retail": 1163000,
+            "photo": 787000,
             "lab": 728000
           }
         },
@@ -754,8 +864,8 @@
           "id": "f_2_10",
           "size": "40*50",
           "prices": {
-            "retail": 1165000,
-            "photo": 786000,
+            "retail": 1163000,
+            "photo": 787000,
             "lab": 728000
           }
         },
@@ -763,8 +873,8 @@
           "id": "f_2_11",
           "size": "40*60",
           "prices": {
-            "retail": 1261000,
-            "photo": 851000,
+            "retail": 1260000,
+            "photo": 853000,
             "lab": 788000
           }
         },
@@ -772,8 +882,8 @@
           "id": "f_2_12",
           "size": "50*60",
           "prices": {
-            "retail": 1384000,
-            "photo": 934000,
+            "retail": 1383000,
+            "photo": 936000,
             "lab": 865000
           }
         },
@@ -781,8 +891,8 @@
           "id": "f_2_13",
           "size": "50*70",
           "prices": {
-            "retail": 1584000,
-            "photo": 1069000,
+            "retail": 1582000,
+            "photo": 1071000,
             "lab": 990000
           }
         },
@@ -790,8 +900,8 @@
           "id": "f_2_14",
           "size": "50*80",
           "prices": {
-            "retail": 1690000,
-            "photo": 1140000,
+            "retail": 1688000,
+            "photo": 1142000,
             "lab": 1056000
           }
         },
@@ -799,8 +909,8 @@
           "id": "f_2_15",
           "size": "60*80",
           "prices": {
-            "retail": 1898000,
-            "photo": 1281000,
+            "retail": 1895000,
+            "photo": 1283000,
             "lab": 1186000
           }
         },
@@ -808,8 +918,8 @@
           "id": "f_2_16",
           "size": "60*90",
           "prices": {
-            "retail": 2099000,
-            "photo": 1417000,
+            "retail": 2097000,
+            "photo": 1420000,
             "lab": 1312000
           }
         },
@@ -817,8 +927,8 @@
           "id": "f_2_17",
           "size": "100*70",
           "prices": {
-            "retail": 2405000,
-            "photo": 1623000,
+            "retail": 2402000,
+            "photo": 1626000,
             "lab": 1503000
           }
         }
@@ -841,8 +951,8 @@
           "id": "f_3_1",
           "size": "13*18",
           "prices": {
-            "retail": 84000,
-            "photo": 57000,
+            "retail": 83000,
+            "photo": 56000,
             "lab": 52000
           }
         },
@@ -850,8 +960,8 @@
           "id": "f_3_2",
           "size": "16*21",
           "prices": {
-            "retail": 94000,
-            "photo": 63000,
+            "retail": 95000,
+            "photo": 64000,
             "lab": 59000
           }
         },
@@ -892,8 +1002,8 @@
           "id": "p_0_1",
           "size": "13*18",
           "prices": {
-            "retail": 94000,
-            "photo": 63000,
+            "retail": 95000,
+            "photo": 64000,
             "lab": 59000
           }
         },
@@ -928,8 +1038,8 @@
           "id": "p_0_5",
           "size": "30*40",
           "prices": {
-            "retail": 439000,
-            "photo": 297000,
+            "retail": 438000,
+            "photo": 296000,
             "lab": 274000
           }
         },
@@ -937,8 +1047,8 @@
           "id": "p_0_6",
           "size": "35*45",
           "prices": {
-            "retail": 491000,
-            "photo": 333000,
+            "retail": 490000,
+            "photo": 332000,
             "lab": 307000
           }
         },
@@ -964,7 +1074,7 @@
           "id": "p_0_9",
           "size": "60*90",
           "prices": {
-            "retail": 1911000,
+            "retail": 1912000,
             "photo": 1294000,
             "lab": 1196000
           }
@@ -1000,7 +1110,7 @@
           "size": "10*15",
           "prices": {
             "retail": 67000,
-            "photo": 45000,
+            "photo": 46000,
             "lab": 42000
           }
         },
@@ -1045,7 +1155,7 @@
           "size": "20*30",
           "prices": {
             "retail": 184000,
-            "photo": 124000,
+            "photo": 125000,
             "lab": 115000
           }
         },
@@ -1071,7 +1181,7 @@
           "id": "pm_9",
           "size": "30*30",
           "prices": {
-            "retail": 304000,
+            "retail": 303000,
             "photo": 205000,
             "lab": 190000
           }
@@ -1081,7 +1191,7 @@
           "size": "30*40",
           "prices": {
             "retail": 368000,
-            "photo": 248000,
+            "photo": 249000,
             "lab": 230000
           }
         },
@@ -1089,7 +1199,7 @@
           "id": "pm_11",
           "size": "30*45",
           "prices": {
-            "retail": 424000,
+            "retail": 423000,
             "photo": 286000,
             "lab": 265000
           }
@@ -1098,8 +1208,8 @@
           "id": "pm_12",
           "size": "35*50",
           "prices": {
-            "retail": 528000,
-            "photo": 356000,
+            "retail": 527000,
+            "photo": 357000,
             "lab": 330000
           }
         },
@@ -1108,7 +1218,7 @@
           "size": "30*60",
           "prices": {
             "retail": 552000,
-            "photo": 373000,
+            "photo": 374000,
             "lab": 345000
           }
         },
@@ -1116,7 +1226,7 @@
           "id": "pm_14",
           "size": "40*50",
           "prices": {
-            "retail": 616000,
+            "retail": 615000,
             "photo": 416000,
             "lab": 385000
           }
@@ -1125,8 +1235,8 @@
           "id": "pm_15",
           "size": "40*60",
           "prices": {
-            "retail": 736000,
-            "photo": 497000,
+            "retail": 735000,
+            "photo": 498000,
             "lab": 460000
           }
         },
@@ -1134,8 +1244,8 @@
           "id": "pm_16",
           "size": "50*60",
           "prices": {
-            "retail": 896000,
-            "photo": 605000,
+            "retail": 895000,
+            "photo": 606000,
             "lab": 560000
           }
         },
@@ -1143,8 +1253,8 @@
           "id": "pm_17",
           "size": "50*70",
           "prices": {
-            "retail": 1040000,
-            "photo": 702000,
+            "retail": 1039000,
+            "photo": 704000,
             "lab": 650000
           }
         },
@@ -1152,8 +1262,8 @@
           "id": "pm_18",
           "size": "50*80",
           "prices": {
-            "retail": 1184000,
-            "photo": 799000,
+            "retail": 1183000,
+            "photo": 801000,
             "lab": 740000
           }
         },
@@ -1161,8 +1271,8 @@
           "id": "pm_19",
           "size": "60*80",
           "prices": {
-            "retail": 1408000,
-            "photo": 950000,
+            "retail": 1407000,
+            "photo": 952000,
             "lab": 880000
           }
         },
@@ -1170,8 +1280,8 @@
           "id": "pm_20",
           "size": "60*90",
           "prices": {
-            "retail": 1568000,
-            "photo": 1058000,
+            "retail": 1567000,
+            "photo": 1061000,
             "lab": 980000
           }
         },
@@ -1179,8 +1289,8 @@
           "id": "pm_21",
           "size": "100*70",
           "prices": {
-            "retail": 2064000,
-            "photo": 1393000,
+            "retail": 2062000,
+            "photo": 1396000,
             "lab": 1290000
           }
         }
@@ -1194,7 +1304,7 @@
           "id": "ps_0",
           "size": "9*13",
           "prices": {
-            "retail": 63000,
+            "retail": 62000,
             "photo": 42000,
             "lab": 39000
           }
@@ -1222,7 +1332,7 @@
           "size": "15*20",
           "prices": {
             "retail": 125000,
-            "photo": 85000,
+            "photo": 84000,
             "lab": 78000
           }
         },
@@ -1230,8 +1340,8 @@
           "id": "ps_4",
           "size": "20*20",
           "prices": {
-            "retail": 143000,
-            "photo": 97000,
+            "retail": 144000,
+            "photo": 98000,
             "lab": 90000
           }
         },
@@ -1257,8 +1367,8 @@
           "id": "ps_7",
           "size": "24*30",
           "prices": {
-            "retail": 260000,
-            "photo": 175000,
+            "retail": 259000,
+            "photo": 176000,
             "lab": 162000
           }
         },
@@ -1266,7 +1376,7 @@
           "id": "ps_8",
           "size": "25*35",
           "prices": {
-            "retail": 314000,
+            "retail": 313000,
             "photo": 212000,
             "lab": 196000
           }
@@ -1285,7 +1395,7 @@
           "size": "30*40",
           "prices": {
             "retail": 412000,
-            "photo": 278000,
+            "photo": 279000,
             "lab": 258000
           }
         },
@@ -1302,8 +1412,8 @@
           "id": "ps_12",
           "size": "35*50",
           "prices": {
-            "retail": 591000,
-            "photo": 399000,
+            "retail": 592000,
+            "photo": 401000,
             "lab": 370000
           }
         },
@@ -1311,8 +1421,8 @@
           "id": "ps_13",
           "size": "30*60",
           "prices": {
-            "retail": 618000,
-            "photo": 417000,
+            "retail": 617000,
+            "photo": 418000,
             "lab": 386000
           }
         },
@@ -1320,8 +1430,8 @@
           "id": "ps_14",
           "size": "40*50",
           "prices": {
-            "retail": 690000,
-            "photo": 466000,
+            "retail": 689000,
+            "photo": 467000,
             "lab": 431000
           }
         },
@@ -1329,8 +1439,8 @@
           "id": "ps_15",
           "size": "40*60",
           "prices": {
-            "retail": 824000,
-            "photo": 556000,
+            "retail": 823000,
+            "photo": 557000,
             "lab": 515000
           }
         },
@@ -1338,8 +1448,8 @@
           "id": "ps_16",
           "size": "50*60",
           "prices": {
-            "retail": 1004000,
-            "photo": 677000,
+            "retail": 1002000,
+            "photo": 678000,
             "lab": 627000
           }
         },
@@ -1347,8 +1457,8 @@
           "id": "ps_17",
           "size": "50*70",
           "prices": {
-            "retail": 1165000,
-            "photo": 786000,
+            "retail": 1163000,
+            "photo": 787000,
             "lab": 728000
           }
         },
@@ -1356,8 +1466,8 @@
           "id": "ps_18",
           "size": "50*80",
           "prices": {
-            "retail": 1326000,
-            "photo": 895000,
+            "retail": 1325000,
+            "photo": 897000,
             "lab": 829000
           }
         },
@@ -1365,8 +1475,8 @@
           "id": "ps_19",
           "size": "60*80",
           "prices": {
-            "retail": 1577000,
-            "photo": 1064000,
+            "retail": 1576000,
+            "photo": 1067000,
             "lab": 986000
           }
         },
@@ -1374,8 +1484,8 @@
           "id": "ps_20",
           "size": "60*90",
           "prices": {
-            "retail": 1756000,
-            "photo": 1185000,
+            "retail": 1755000,
+            "photo": 1188000,
             "lab": 1098000
           }
         },
@@ -1383,8 +1493,8 @@
           "id": "ps_21",
           "size": "100*70",
           "prices": {
-            "retail": 2312000,
-            "photo": 1560000,
+            "retail": 2310000,
+            "photo": 1564000,
             "lab": 1445000
           }
         }
@@ -1407,7 +1517,7 @@
           "id": "pg_1",
           "size": "10*15",
           "prices": {
-            "retail": 71000,
+            "retail": 70000,
             "photo": 48000,
             "lab": 44000
           }
@@ -1416,8 +1526,8 @@
           "id": "pg_2",
           "size": "13*18",
           "prices": {
-            "retail": 92000,
-            "photo": 62000,
+            "retail": 93000,
+            "photo": 63000,
             "lab": 58000
           }
         },
@@ -1426,7 +1536,7 @@
           "size": "15*20",
           "prices": {
             "retail": 118000,
-            "photo": 79000,
+            "photo": 80000,
             "lab": 74000
           }
         },
@@ -1434,7 +1544,7 @@
           "id": "pg_4",
           "size": "20*20",
           "prices": {
-            "retail": 134000,
+            "retail": 135000,
             "photo": 91000,
             "lab": 84000
           }
@@ -1453,7 +1563,7 @@
           "size": "20*30",
           "prices": {
             "retail": 193000,
-            "photo": 130000,
+            "photo": 131000,
             "lab": 121000
           }
         },
@@ -1461,7 +1571,7 @@
           "id": "pg_7",
           "size": "24*30",
           "prices": {
-            "retail": 244000,
+            "retail": 243000,
             "photo": 164000,
             "lab": 152000
           }
@@ -1471,7 +1581,7 @@
           "size": "25*35",
           "prices": {
             "retail": 294000,
-            "photo": 198000,
+            "photo": 199000,
             "lab": 184000
           }
         },
@@ -1479,8 +1589,8 @@
           "id": "pg_9",
           "size": "30*30",
           "prices": {
-            "retail": 319000,
-            "photo": 215000,
+            "retail": 320000,
+            "photo": 216000,
             "lab": 200000
           }
         },
@@ -1488,8 +1598,8 @@
           "id": "pg_10",
           "size": "30*40",
           "prices": {
-            "retail": 386000,
-            "photo": 261000,
+            "retail": 387000,
+            "photo": 262000,
             "lab": 242000
           }
         },
@@ -1506,7 +1616,7 @@
           "id": "pg_12",
           "size": "35*50",
           "prices": {
-            "retail": 554000,
+            "retail": 553000,
             "photo": 374000,
             "lab": 346000
           }
@@ -1515,7 +1625,7 @@
           "id": "pg_13",
           "size": "30*60",
           "prices": {
-            "retail": 580000,
+            "retail": 578000,
             "photo": 391000,
             "lab": 362000
           }
@@ -1524,7 +1634,7 @@
           "id": "pg_14",
           "size": "40*50",
           "prices": {
-            "retail": 647000,
+            "retail": 645000,
             "photo": 437000,
             "lab": 404000
           }
@@ -1533,8 +1643,8 @@
           "id": "pg_15",
           "size": "40*60",
           "prices": {
-            "retail": 773000,
-            "photo": 522000,
+            "retail": 772000,
+            "photo": 523000,
             "lab": 483000
           }
         },
@@ -1542,8 +1652,8 @@
           "id": "pg_16",
           "size": "50*60",
           "prices": {
-            "retail": 941000,
-            "photo": 635000,
+            "retail": 940000,
+            "photo": 636000,
             "lab": 588000
           }
         },
@@ -1551,8 +1661,8 @@
           "id": "pg_17",
           "size": "50*70",
           "prices": {
-            "retail": 1092000,
-            "photo": 737000,
+            "retail": 1090000,
+            "photo": 738000,
             "lab": 682000
           }
         },
@@ -1560,8 +1670,8 @@
           "id": "pg_18",
           "size": "50*80",
           "prices": {
-            "retail": 1243000,
-            "photo": 839000,
+            "retail": 1242000,
+            "photo": 841000,
             "lab": 777000
           }
         },
@@ -1569,8 +1679,8 @@
           "id": "pg_19",
           "size": "60*80",
           "prices": {
-            "retail": 1478000,
-            "photo": 998000,
+            "retail": 1477000,
+            "photo": 1000000,
             "lab": 924000
           }
         },
@@ -1578,8 +1688,8 @@
           "id": "pg_20",
           "size": "60*90",
           "prices": {
-            "retail": 1646000,
-            "photo": 1111000,
+            "retail": 1645000,
+            "photo": 1113000,
             "lab": 1029000
           }
         },
@@ -1587,95 +1697,12 @@
           "id": "pg_21",
           "size": "100*70",
           "prices": {
-            "retail": 2167000,
-            "photo": 1463000,
+            "retail": 2165000,
+            "photo": 1465000,
             "lab": 1354000
           }
         }
       ]
     }
-  ],
-  "customerUi": {
-    "announcementOn": true,
-    "announcementText": "سلام خوش قلب ، مرسی از اعتمادت",
-    "brandStripDesc": "تولید مستقیم قاب عکس و چاپ باکیفیت در سایزها و مدل‌های متنوع",
-    "checkoutHint": "زمان آماده سازی 2 الی 3 روز کاری می باشد",
-    "showListA": true,
-    "showListB": true,
-    "showFrameModels": true,
-    "allowCustomOrders": true,
-    "showContactCard": true,
-    "enabledShips": [
-      "post",
-      "pickup"
-    ],
-    "defaultWidth": "2",
-    "enabledWidths": [
-      "2",
-      "3",
-      "5"
-    ],
-    "allowMatchingPrint": true,
-    "allowPhotoUpload": true,
-    "requirePhotoUpload": false,
-    "orientOptions": [
-      "عمودی",
-      "افقی"
-    ],
-    "matOptions": [
-      "بدون پاسپارتو",
-      "پاسپارتو سفید",
-      "پاسپارتو مشکی"
-    ],
-    "showNoteInput": true,
-    "notePlaceholder": "توضیح دلخواه (مثلاً شیشه مات، آویز، پایه رومیزی...)",
-    "bannerImage": "",
-    "bannerLink": "",
-    "matPrice": 60000,
-    "giftWrapPrice": 45000,
-    "wholesaleBoxOn": true,
-    "wholesaleBoxText": "برای همکاری عمده مشخصات خودتون رو برای ما بفرستید",
-    "discountCodes": [
-      {
-        "code": "YADORA10",
-        "type": "pct",
-        "value": 10,
-        "active": true,
-        "firstOrderOnly": true,
-        "minSubtotal": 0
-      }
-    ],
-    "promoRules": {
-      "firstOrderDiscountOn": true,
-      "firstOrderDiscountPct": 10,
-      "freeShippingOn": true,
-      "freeShippingMinAmount": 4000000,
-      "freeShippingText": "ارسال رایگان برای سفارش‌های بالای ۴,۰۰۰,۰۰۰ تومان"
-    },
-    "promoRulesText": "۱۰٪ تخفیف ویژه اولین خرید (با کد تخفیف YADORA10) • ارسال رایگان بالای ۴,۰۰۰,۰۰۰ تومان",
-    "showChassis": true,
-    "allowStandOption": true,
-    "standLabel": "پایه پشتی (رومیزی) اضافه شود",
-    "matchingPrintLabel": "چاپ عکس هم‌سایز قاب هم اضافه شود",
-    "photoUploadHint": "عکس انتخابی شما با کیفیت اصلی و بدون فشرده‌سازی هم‌زمان با ثبت سفارش برای چاپ ارسال می‌شود.",
-    "allowCustomDesign": true,
-    "customDesignLabel": "سفارش طراحی اختصاصی (ادیت، کلاژ یا طرح دلخواه)",
-    "customDesignSub": "۱ عکس نمونه طراحی + چند عکس خام با کیفیت اصلی آپلود کنید",
-    "customDesignPrice": 0,
-    "maxRawDesignPhotos": 10,
-    "allowGiftWrap": true,
-    "giftWrapLabel": "بسته‌بندی کادویی اضافه شود",
-    "wholesaleBtnText": "درخواست همکاری عمده و مشاوره رایگان",
-    "wholesaleModalTitle": "همکاری عمده و مشاوره رایگان",
-    "customOrderTitle": "سفارش با سایز یا مدل اختصاصی",
-    "customOrderSub": "قیمت‌گذاری توسط یادورا",
-    "defaultShip": "post",
-    "shopLocation": "https://maps.google.com/?q=Nazarabad,Alborz,Iran",
-    "showPostalCode": true,
-    "orderNotePlaceholder": "زمان تحویل یا نکته تکمیلی",
-    "printSearchPlaceholder": "جستجوی سایز یا نوع چاپ (مثلاً ۲۰×۳۰ یا سیلک)",
-    "fabLabel": "سبد خرید",
-    "ctaButtonText": "ثبت نهایی سفارش",
-    "sheetAddBtnText": "افزودن به سبد"
-  }
+  ]
 }
